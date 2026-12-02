@@ -45,18 +45,20 @@
   }
 }
 
-.voice-header-right {
-  display: flex !important;
+// The flex layout lives on a wrapper: display:flex on the <th> itself drops it out of the table-cell layout, so the two
+// header cells stopped sharing one row height (and bottom border) once their contents wrapped.
+.voice-table th {
+  vertical-align: middle;
+  padding: 8px 16px;
+}
+
+.voice-header-inner {
+  display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 16px !important;
-  min-height: 48px;
-
-  .voice-header-title {
-    font-weight: 600;
-  }
+  gap: 4px 8px;
+  min-height: 32px;
 }
 
 .voice-tab-bar {

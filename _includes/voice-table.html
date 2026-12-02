@@ -13,15 +13,20 @@
 <table class="voice-table" data-resourceName="{{ include.resourceName }}" data-active-lang="en">
   <thead>
     <tr>
-      <th>Japanese (JP){% if suggest %} <button type="button" class="voice-suggest-btn" data-contrib="voice-suggest" data-resource-name="{{ include.resourceName }}">Suggest translations</button>{% endif %}</th>
-      <th class="voice-header-right">
+      <th><div class="voice-header-inner">
+        <span class="voice-header-title">Japanese (JP)</span>
+        {%- if suggest %}
+        <button type="button" class="voice-suggest-btn" data-contrib="voice-suggest" data-resource-name="{{ include.resourceName }}">Suggest translations</button>
+        {%- endif %}
+      </div></th>
+      <th><div class="voice-header-inner">
         <span class="voice-header-title">Translation</span>
         <div class="voice-tab-bar">
           <button type="button" class="voice-tab-btn" data-lang-target="en" aria-selected="true">EN</button>
           <button type="button" class="voice-tab-btn" data-lang-target="hans">简中</button>
           <button type="button" class="voice-tab-btn" data-lang-target="hant">繁中</button>
         </div>
-      </th>
+      </div></th>
     </tr>
   </thead>
   <tbody>
