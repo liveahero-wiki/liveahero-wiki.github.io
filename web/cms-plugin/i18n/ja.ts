@@ -83,6 +83,7 @@ export const ja: Bundle = {
 
   targetField: '専用の対象',
   targetGeneral: '汎用',
+  pickTarget: '対象を選択',
   targetHelp: '特定の戦闘専用の編成にだけ選んでください。それ以外は「汎用」のままにします。',
   targetRetiredOption: '{name}（終了）',
   targetChipLabel: '対象',

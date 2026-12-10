@@ -3,7 +3,7 @@
 import type { ComponentChildren } from 'preact'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import type { Lang } from './i18n.ts'
-import { charaUrl, heroIconUrl, itemIconUrl, loadRoster, localizedName, pwFormIconUrl, sidekickIconUrl, type Roster } from './roster.ts'
+import { charaUrl, heroIconUrl, itemIconUrl, loadRoster, localizedName, pwFormIconUrl, sidekickIconUrl, spriteIconUrl, type Roster } from './roster.ts'
 import type { T } from './i18n/t.ts'
 import { findTarget, targetHref, targetLabel } from './targets.ts'
 import type { Target } from './types.ts'
@@ -57,6 +57,24 @@ export function CardName({ kind, stockId, roster, lang, class: cls }: { kind: Ic
   )
 }
 
+function SpriteIcon({ stem, size }: { stem: string; size: 'md' | 'sm' }) {
+  const [broken, setBroken] = useState(false)
+  if (broken) return null
+  return <img class={`cms-lah-icon cms-lah-icon-${size}`} src={spriteIconUrl(stem)} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} />
+}
+
+/** The icons configured for a target (`icons:`), main first. Decorative: its name is always next to them. */
+export function TargetIcons({ target, size, reserve }: { target: Pick<Target, 'icons'> | undefined; size: 'md' | 'sm'; /** Render the (empty) box too, so a list keeps its names aligned. */ reserve?: boolean }) {
+  if (!target?.icons?.length && !reserve) return null
+  return (
+    <span class="cms-lah-target-icons" aria-hidden="true">
+      {target?.icons?.map((stem, i) => (
+        <SpriteIcon key={`${i}-${stem}`} stem={stem} size={size} />
+      ))}
+    </span>
+  )
+}
+
 /** The target a team was built for, linked to the target's page when it has one; an unlisted id shows as is. */
 export function TargetChip({ id, targets, lang, t }: { id: string; targets: Target[]; lang: Lang; t: T }) {
   const target = findTarget(targets, id)
@@ -65,6 +83,7 @@ export function TargetChip({ id, targets, lang, t }: { id: string; targets: Targ
   const inner = (
     <>
       <span class="cms-lah-target-for">{t('targetChipLabel')}</span>
+      <TargetIcons target={target} size="sm" />
       <span class="cms-lah-target-name">{label}</span>
     </>
   )

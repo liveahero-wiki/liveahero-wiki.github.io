@@ -81,6 +81,7 @@ export const zhHant: Bundle = {
 
   targetField: '專為此戰鬥組建',
   targetGeneral: '通用',
+  pickTarget: '選擇戰鬥目標',
   targetHelp: '僅當此隊伍是為某場戰鬥專門組建時才選擇，否則請保持「通用」。',
   targetRetiredOption: '{name}（已停用）',
   targetChipLabel: '針對',

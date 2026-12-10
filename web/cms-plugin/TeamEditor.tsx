@@ -7,7 +7,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { FieldError, PluginContext } from './plugin-api.ts'
-import { CardIcon, PwFormIcon, cardLabel, useRoster } from './common.tsx'
+import { CardIcon, PwFormIcon, TargetIcons, cardLabel, useRoster } from './common.tsx'
 import * as ed from './editor-state.ts'
 import { battleSlots, initState, payloadRows, sortErrors, sortedJson, toPayload, type Slot, type State } from './editor-state.ts'
 import { EntryPickerPopover, IdPickerPopover } from './EntryGrid.tsx'
@@ -16,7 +16,9 @@ import { heroEntries, sidekickEntries } from './pick.ts'
 import { passiveKind, type Roster } from './roster.ts'
 import { SIDEKICK_RARITIES, SlotDetailDialog } from './SlotDetail.tsx'
 import type { TeamPayload, TeamSlot } from './types.ts'
-import { parseTargets, targetChoices, targetLabel } from './targets.ts'
+import { findTarget, parseTargets, targetChoices, targetLabel } from './targets.ts'
+import { TargetPickerPopover } from './TargetPicker.tsx'
+import type { Target } from './types.ts'
 import { parseFocus, supportMode, validateTeam } from './validate.ts'
 
 export interface EditorBridge {
@@ -32,6 +34,58 @@ const QUIET_UNTIL_VALIDATED = new Set(['stock_id_invalid', 'focus_missing'])
 const HERO_RARITIES = [1, 3, 4, 5]
 
 const errKey = (e: FieldError) => `${e.path}|${e.code}|${JSON.stringify(e.params ?? {})}`
+
+// ---- target ----------------------------------------------------------------------------------------
+
+interface TargetPickerProps {
+  id: string
+  targets: Target[]
+  current: string | null
+  lang: PluginContext['uiLang']
+  t: T
+  invalid: boolean
+  describedBy: string
+  onSelect(id: string | null): void
+}
+
+/** The chosen battle (its icons and name, or "General purpose"); opens the battle picker popover. */
+function TargetPicker({ id, targets, current, lang, t, invalid, describedBy, onSelect }: TargetPickerProps) {
+  const [open, setOpen] = useState(false)
+  const target = current ? findTarget(targets, current) : undefined
+  const name = current ? (target ? targetLabel(target, lang) : current) : t('targetGeneral')
+  return (
+    <>
+      <button
+        type="button"
+        id={id}
+        class="cms-lah-input cms-lah-targetbtn"
+        aria-haspopup="dialog"
+        aria-invalid={invalid ? true : undefined}
+        aria-describedby={describedBy}
+        onClick={() => setOpen(true)}
+      >
+        <TargetIcons target={target} size="md" />
+        <span class="cms-lah-targetbtn-name">{name}</span>
+      </button>
+      {open && (
+        <TargetPickerPopover
+          targets={targetChoices(targets, current)}
+          selectedId={current}
+          noneLabel={t('targetGeneral')}
+          title={t('pickTarget')}
+          hint={t('targetHelp')}
+          lang={lang}
+          t={t}
+          onSelect={(v) => {
+            setOpen(false)
+            onSelect(v)
+          }}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  )
+}
 
 // ---- component --------------------------------------------------------------------------------------
 
@@ -223,21 +277,16 @@ export function TeamEditor({ init, ctx, bridge }: Props) {
           <label class="cms-lah-label" for={`cms-lah-${uid}-target`}>
             {t('targetField')}
           </label>
-          <select
+          <TargetPicker
             id={`cms-lah-${uid}-target`}
-            class="cms-lah-input cms-lah-select"
-            value={state.target ?? ''}
-            aria-invalid={sorted.target.length ? true : undefined}
-            aria-describedby={sorted.target.length ? `cms-lah-${uid}-target-err` : `cms-lah-${uid}-target-help`}
-            onChange={(e) => selectTarget(e.currentTarget.value || null)}
-          >
-            <option value="">{t('targetGeneral')}</option>
-            {targetChoices(targets, state.target).map((tg) => (
-              <option key={tg.id} value={tg.id}>
-                {tg.retired ? t('targetRetiredOption', { name: targetLabel(tg, lang) }) : targetLabel(tg, lang)}
-              </option>
-            ))}
-          </select>
+            targets={targets}
+            current={state.target}
+            lang={lang}
+            t={t}
+            invalid={sorted.target.length > 0}
+            describedBy={sorted.target.length ? `cms-lah-${uid}-target-err` : `cms-lah-${uid}-target-help`}
+            onSelect={selectTarget}
+          />
           <p class="cms-lah-muted cms-lah-small" id={`cms-lah-${uid}-target-help`}>
             {t('targetHelp')}
           </p>

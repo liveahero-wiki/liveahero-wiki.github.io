@@ -23,9 +23,9 @@ interface Scenario {
 }
 
 const TARGETS = [
-  { id: 'quest-616001', label: { en: 'Simulator - Lantern-type Kaibutsu (SSS)', ja: 'シミュレーター 提灯型怪物 (SSS)' }, url: '/guide/challenge_simulator/' },
+  { id: 'quest-616001', label: { en: 'Simulator - Lantern-type Kaibutsu (SSS)', ja: 'シミュレーター 提灯型怪物 (SSS)' }, url: '/guide/challenge_simulator/', icons: ['item_coin'] },
   { id: 'quest-617001', label: { en: 'Simulator - Another SSS' }, url: '/guide/challenge_simulator/' },
-  { id: 'rogue-2609', label: { en: 'Unexplored: final boss' } },
+  { id: 'rogue-2609', label: { en: 'Unexplored: final boss' }, icons: ['icon_viscunam_h01', 'icon_marfik_h01'] },
   { id: 'quest-605001', label: { en: 'Old simulator' }, url: '/guide/challenge_simulator/', retired: true },
 ]
 

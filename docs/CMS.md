@@ -77,17 +77,19 @@ team_formations:
   label:
     en: "Unexplored: The Inventor and the Runaway Mechanism - final boss"
     ja: "…"
+  icons: [icon_viscunam_h01]    # optional: sprite file stems, main first (see below)
   retired: true                 # optional on any entry
 ```
 
 - `id`: `^[a-z0-9][a-z0-9-]{0,63}$`, unique across the whole site, **permanent**: it is stored in submissions and used in links. By convention `quest-<questId>` for real quests and `rogue-<event>` for Unexplored bosses.
 - `label`: at least one language. The plugin falls back from the UI language to `en`, then `ja`, then any language present. QuestMaster (Japanese) only supplies a default `ja` label.
 - `retired: true`: hidden from the submit form, but still valid and filterable. **To remove a target, retire it, never delete it**: a deleted id makes the rows that use it fail validation when a moderator edits them (the plugin shows an unknown id as a plain chip with the raw id).
+- `icons`: optional list (at most 4) of sprite file stems, main first, shown before the target's name in the editor's picker, the list filter's picker and the card chip. Each stem is a file of `cdn/Sprite/` without `.png`, written with its prefix: `icon_viscunam_h01` (a hero icon, e.g. the Unexplored location), `icon_<boss>_h01` (the boss), `item_<name>` (the drop of a farming quest). Letters, digits and `_` only (the plugin builds `cdn/Sprite/<stem>.png`); the build fails on anything else. Typical entry: Unexplored = location icon + boss icon, farming quest = the drop item. No `icons:` = name only; an image that fails to load is hidden.
 - The target's `url` is the page that declares it (the chip links to it).
 
 Adding or retiring a target is a wiki-only change: edit the front matter and deploy the wiki. The Worker's hourly cron refetches the registry and republishes the group; `cms republish --type lah-team-formation` does it at once. Until then a submission that picks the new target is rejected (`target_unknown`).
 
-The build **fails** (with a message naming the page) for: an entry with neither `quest` nor `id`; `quest` not an integer; a malformed `id`; an entry without any label (a `quest` in QuestMaster has its Japanese name); a label that is not a non-empty string or a map of the four languages; `retired` not a boolean; the removed `support` key (a borrowed support is optional for every team); `team_formations` that is not a list (also `true`) or that is on a chara page; the same id twice on a page or on two pages. A `quest` that is not in `QuestMaster` only **warns** (it is just a convenience), and then `label` is required.
+The build **fails** (with a message naming the page) for: an entry with neither `quest` nor `id`; `quest` not an integer; a malformed `id`; `icons` that is not a list of at most 4 file stems; an entry without any label (a `quest` in QuestMaster has its Japanese name); a label that is not a non-empty string or a map of the four languages; `retired` not a boolean; the removed `support` key (a borrowed support is optional for every team); `team_formations` that is not a list (also `true`) or that is on a chara page; the same id twice on a page or on two pages. A `quest` that is not in `QuestMaster` only **warns** (it is just a convenience), and then `label` is required.
 
 ## Registry `/api/cms-groups.json`
 
@@ -121,7 +123,7 @@ Explanations can contain up to 3 external `[text](https://…)` links. wiki-cms 
 
 ## Plugin
 
-`web/cms-plugin/` is a Preact module implementing wiki-cms' `SubmissionPlugin` (`plugin-api.ts` is a verbatim copy of `wiki-cms/src/shared/plugin-api.ts`; its `Lang` import resolves to `i18n.ts`). Besides the summary / detail / editor it holds the filters that `web/team-creator/` uses directly (not through the plugin bundle): `filters.ts` (state, hash keys, matcher, pure), `FilterPanel.tsx` + `FilterControls.tsx` (the `basic` part: a target dropdown with checkboxes, and one search box for heroes and sidekicks whose suggestions each have a [+] (must use) / [-] (must not use) button; the `advanced` part: skill tree, blooming, max limited-time heroes) and the sort `limited`. `targets.ts` parses `options.targets` for the editor ("Purpose-built for" select), the chip and the filter; `validate.ts` mirrors the Worker's validator (support mode `required` / `optional` / `none`, `target_unknown`). UI strings are in `i18n/` (`en`, `zh-Hans`, `zh-Hant`, `ja`; a test keeps them in sync).
+`web/cms-plugin/` is a Preact module implementing wiki-cms' `SubmissionPlugin` (`plugin-api.ts` is a verbatim copy of `wiki-cms/src/shared/plugin-api.ts`; its `Lang` import resolves to `i18n.ts`). Besides the summary / detail / editor it holds the filters that `web/team-creator/` uses directly (not through the plugin bundle): `filters.ts` (state, hash keys, matcher, pure), `FilterPanel.tsx` + `FilterControls.tsx` (the `basic` part: a target button opening a multi-select popover, and one search box for heroes and sidekicks whose suggestions each have a [+] (must use) / [-] (must not use) button; the `advanced` part: skill tree, blooming, max limited-time heroes) and the sort `limited`. `targets.ts` parses `options.targets` (with `icons`) for the editor ("Purpose-built for" button opening the `TargetPicker.tsx` popover: a General purpose row, then one row per target with its icons), the chip and the filter (the same popover with toggle rows and an "All targets" row, still any-of); `validate.ts` mirrors the Worker's validator (support mode `required` / `optional` / `none`, `target_unknown`). UI strings are in `i18n/` (`en`, `zh-Hans`, `zh-Hant`, `ja`; a test keeps them in sync).
 
 ## Building and running locally
 

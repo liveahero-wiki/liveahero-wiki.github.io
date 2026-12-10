@@ -86,6 +86,7 @@ export const en = {
   // ---- target, optional support, list filters
   targetField: 'Purpose-built for',
   targetGeneral: 'General purpose',
+  pickTarget: 'Choose a battle target',
   targetHelp: 'Pick a battle only if this team is built for it. Otherwise keep General purpose.',
   targetRetiredOption: '{name} (retired)',
   targetChipLabel: 'Built for',

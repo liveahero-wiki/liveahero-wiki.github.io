@@ -1,15 +1,16 @@
 // Controls of the catalog filter's "basic" part:
-//   TargetDropdown - a dropdown with one checkbox per target (any of)
+//   TargetDropdown - a button that opens a popover with one toggle row (icons + name) per target (any of)
 //   UnitFilter     - one search box for heroes and sidekicks; every suggestion row has [+] (must use) and [-] (must not use)
 // Both are stateless: the state lives in the host (see web/team-creator/Catalog.tsx); every change goes through onChange.
 // The suggestion list is a small hand-written WAI-ARIA combobox, like Combo in pickers.tsx.
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { CardIcon, cardLabel, type CardKind } from './common.tsx'
+import { CardIcon, TargetIcons, cardLabel, type CardKind } from './common.tsx'
 import { MAX_IDS, addId, removeId, toggleTarget, type FilterState, type IdListKey } from './filters.ts'
 import type { Lang } from './i18n.ts'
 import type { T } from './i18n/t.ts'
 import { localizedName, searchText, type Roster } from './roster.ts'
+import { TargetMultiPickerPopover } from './TargetPicker.tsx'
 import { targetLabel } from './targets.ts'
 import type { RosterHero, RosterSidekick, Target } from './types.ts'
 
@@ -28,69 +29,41 @@ interface BaseProps {
 export function TargetDropdown({ state, targets, lang, t, onChange }: BaseProps & { targets: Target[] }) {
   const [uid] = useState(() => `cms-lah-tg-${++seq}`)
   const [open, setOpen] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
-  const button = useRef<HTMLButtonElement>(null)
-
-  // Click / tap outside closes it (composedPath: the embed may live in a shadow root).
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: Event) => {
-      if (root.current && !e.composedPath().includes(root.current)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
-  }, [open])
 
   const label = (tg: Target) => (tg.retired ? t('targetRetiredOption', { name: targetLabel(tg, lang) }) : targetLabel(tg, lang))
   const picked = targets.filter((tg) => state.targets.includes(tg.id))
   const summary = picked.length === 0 ? t('filterTargetsAll') : picked.length === 1 ? label(picked[0]) : t('filterTargetsN', { count: picked.length })
 
   return (
-    <div
-      class="cms-lah-combo cms-lah-filter-targets"
-      ref={root}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) {
-          e.preventDefault()
-          e.stopPropagation()
-          setOpen(false)
-          button.current?.focus()
-        }
-      }}
-      onFocusOut={(e) => {
-        const next = e.relatedTarget as Node | null
-        if (next && !root.current?.contains(next)) setOpen(false)
-      }}
-    >
+    <div class="cms-lah-combo cms-lah-filter-targets">
       <span class="cms-lah-label" id={`${uid}-label`}>
         {t('filterTargets')}
       </span>
       <button
         type="button"
-        ref={button}
         class="cms-lah-input cms-lah-dropbtn"
-        aria-haspopup="true"
-        aria-expanded={open}
-        aria-controls={`${uid}-menu`}
+        aria-haspopup="dialog"
         aria-labelledby={`${uid}-label ${uid}-value`}
-        onClick={() => setOpen((x) => !x)}
+        onClick={() => setOpen(true)}
       >
+        {picked.length === 1 && <TargetIcons target={picked[0]} size="sm" />}
         <span id={`${uid}-value`} class="cms-lah-dropbtn-text">
           {summary}
         </span>
       </button>
-      <div id={`${uid}-menu`} role="group" aria-labelledby={`${uid}-label`} class={'cms-lah-menu' + (open ? ' cms-lah-menu-open' : '')}>
-        <label class="cms-lah-option cms-lah-option-check">
-          <input type="checkbox" checked={state.targets.length === 0} onChange={() => onChange({ ...state, targets: [] })} />
-          <span class="cms-lah-option-name">{t('filterTargetsAll')}</span>
-        </label>
-        {targets.map((tg) => (
-          <label key={tg.id} class="cms-lah-option cms-lah-option-check">
-            <input type="checkbox" checked={state.targets.includes(tg.id)} onChange={() => onChange(toggleTarget(state, tg.id))} />
-            <span class="cms-lah-option-name">{label(tg)}</span>
-          </label>
-        ))}
-      </div>
+      {open && (
+        <TargetMultiPickerPopover
+          targets={targets}
+          selectedIds={state.targets}
+          allLabel={t('filterTargetsAll')}
+          title={t('filterTargets')}
+          lang={lang}
+          t={t}
+          onToggle={(id) => onChange(toggleTarget(state, id))}
+          onClear={() => onChange({ ...state, targets: [] })}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </div>
   )
 }

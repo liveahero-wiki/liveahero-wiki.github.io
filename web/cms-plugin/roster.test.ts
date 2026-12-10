@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildRoster, entryId, heroIconUrl, itemIconUrl, loadRoster, localizedName, passiveKind, searchText, setRosterSource, sidekickIconUrl } from './roster.ts'
+import { buildRoster, entryId, heroIconUrl, itemIconUrl, loadRoster, localizedName, passiveKind, searchText, setRosterSource, sidekickIconUrl, spriteIconUrl } from './roster.ts'
 import type { RosterFile } from './types.ts'
 
 const file: RosterFile = {
@@ -52,6 +52,7 @@ describe('roster', () => {
     assert.equal(heroIconUrl('akashi'), 'https://liveahero-wiki.github.io/cdn/Sprite/icon_akashi_h01.png')
     assert.equal(sidekickIconUrl('akashi'), 'https://liveahero-wiki.github.io/cdn/Sprite/icon_akashi_s01.png')
     assert.equal(itemIconUrl('equipskill_exp'), 'https://liveahero-wiki.github.io/cdn/Sprite/item_equipskill_exp.png')
+    assert.equal(spriteIconUrl('icon_viscunam_h01'), 'https://liveahero-wiki.github.io/cdn/Sprite/icon_viscunam_h01.png')
   })
   it('loadRoster is memoized and can be overridden', async () => {
     setRosterSource(file)

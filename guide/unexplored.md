@@ -9,18 +9,27 @@ team_formations:
     "zh-Hant": 章魚型恠物 (維斯庫納姆 - 未踏探訪)
     "zh-Hans": 章鱼型恠物 (维斯库纳姆 - 未踏探访)
     ja: "タコ型カイブツ (ヴィスカナム - 未踏探訪)"
+  icons:
+    - icon_viscunam_h01
+    - icon_kaibutsuOctopus_h01
 - id: unexplored-viscunam-serpentdragon
   label:
     en: "Serpent-dragon Type Kaibutsu (Viscunam Unexplored)"
     "zh-Hant": 蛇龍型恠物 (維斯庫納姆 - 未踏探訪)
     "zh-Hans": 蛇龙型恠物 (维斯库纳姆 - 未踏探访)
     ja: "ヘビドラコ型カイブツ (ヴィスカナム - 未踏探訪)"
+  icons:
+    - icon_viscunam_h01
+    - icon_kaibutsuSnakeLight_h01
 - id: unexplored-viscunam-whitewhale
   label:
     en: "White Whale Type Kaibutsu (Viscunam Unexplored)"
     "zh-Hant": 白鯨型恠物 (維斯庫納姆 - 未踏探訪)
     "zh-Hans": 白鲸型恠物 (维斯库纳姆 - 未踏探访)
     ja: "白鯨型カイブツ (ヴィスカナム - 未踏探訪)"
+  icons:
+    - icon_viscunam_h01
+    - icon_kaibutsuWhaleWater_h01
 ---
 
 * this will be unordered

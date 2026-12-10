@@ -36,6 +36,8 @@ export interface Target {
   label: LocalizedName
   /** Link target of the chip (site path or https URL). */
   url?: string
+  /** Sprite file stems (`icon_viscunam_h01`, `item_xxx`), main first; see `spriteIconUrl`. Missing = name only. */
+  icons?: string[]
   /** Hidden from the submit form, still valid and filterable. */
   retired?: boolean
 }

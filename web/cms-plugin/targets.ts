@@ -6,6 +6,9 @@ import { SITE } from './roster.ts'
 import type { Lang, LocalizedName, Target } from './types.ts'
 
 export const TARGET_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/
+/** A sprite file stem; the charset keeps it a single path segment of the sprite URL. Mirrors ICON_STEM_RE of wiki_plugins/lib/cms-groups.js. */
+export const ICON_STEM_RE = /^[A-Za-z0-9_]{1,80}$/
+export const MAX_TARGET_ICONS = 4
 const LANGS: readonly Lang[] = ['en', 'zh-Hans', 'zh-Hant', 'ja']
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -47,9 +50,17 @@ export function parseTargets(options: Record<string, unknown> | undefined, warn:
     const target: Target = { id, label }
     if (typeof e.url === 'string' && safeUrl(e.url)) target.url = e.url
     if (e.retired === true) target.retired = true
+    const icons = parseIcons(e.icons)
+    if (icons.length) target.icons = icons
     out.push(target)
   })
   return out
+}
+
+/** Icons are cosmetic: bad entries are dropped silently (the registry build already rejects them), never the whole target. */
+function parseIcons(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return raw.filter((s): s is string => typeof s === 'string' && ICON_STEM_RE.test(s)).slice(0, MAX_TARGET_ICONS)
 }
 
 /** A site path ("/guide/x/") or an https URL; anything else (javascript:, //host, relative) is not linked. */

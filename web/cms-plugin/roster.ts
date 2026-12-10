@@ -10,6 +10,8 @@ const SPRITE = `${SITE}/cdn/Sprite`
 
 export const heroIconUrl = (resourceName: string) => `${SPRITE}/icon_${resourceName}_h01.png`
 export const sidekickIconUrl = (resourceName: string) => `${SPRITE}/icon_${resourceName}_s01.png`
+/** Any sprite by its file stem, as written in a target's `icons:` (the stem already carries its `icon_` / `item_` prefix). */
+export const spriteIconUrl = (stem: string) => `${SPRITE}/${stem}.png`
 export const itemIconUrl = (resourceName: string) => `${SPRITE}/item_${resourceName}.png`
 
 /** Item icon resource names of the Parallel Weapon forms (itemId 60-63, see validate.ts PW_FORMS). */

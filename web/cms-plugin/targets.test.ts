@@ -57,6 +57,22 @@ describe('parseTargets', () => {
   })
 })
 
+describe('parseTargets icons', () => {
+  it('keeps valid sprite stems in order and omits the key when there are none', () => {
+    const [a, b, c] = parseTargets({ targets: [{ ...rogue, icons: ['icon_viscunam_h01', 'item_coin'] }, { ...sim, icons: [] }, old] })
+    assert.deepEqual(a.icons, ['icon_viscunam_h01', 'item_coin'])
+    assert.equal('icons' in b, false)
+    assert.equal('icons' in c, false)
+  })
+  it('drops bad stems (path tricks, non strings) and extra icons, never the target', () => {
+    const [a] = parseTargets({ targets: [{ ...rogue, icons: ['../x', 'a/b', 'a.png', 7, 'ok_1', 'b', 'c', 'd', 'e'] }] })
+    assert.deepEqual(a.icons, ['ok_1', 'b', 'c', 'd'])
+    const [b] = parseTargets({ targets: [{ ...rogue, icons: 'icon_a' }] })
+    assert.equal(b.id, 'rogue-2609')
+    assert.equal(b.icons, undefined)
+  })
+})
+
 describe('targetLabel', () => {
   it('falls back from the UI language to en, then ja, then any language, then the id', () => {
     assert.equal(targetLabel(sim, 'ja'), 'シミュレーター')

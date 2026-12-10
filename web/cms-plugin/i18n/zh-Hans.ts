@@ -81,6 +81,7 @@ export const zhHans: Bundle = {
 
   targetField: '专为此战斗组建',
   targetGeneral: '通用',
+  pickTarget: '选择战斗目标',
   targetHelp: '仅当此队伍是为某场战斗专门组建时才选择，否则请保持“通用”。',
   targetRetiredOption: '{name}（已停用）',
   targetChipLabel: '针对',

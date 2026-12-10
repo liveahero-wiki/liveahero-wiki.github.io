@@ -651,6 +651,76 @@ a.cms-lah-target-chip:focus-visible {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+/* a target's icons (hero / boss / drop item), main first; the chip centers them against its text */
+.cms-lah-target-icons {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.cms-lah-target-chip {
+  align-items: center;
+}
+.cms-lah-target-icons .cms-lah-icon {
+  background: transparent;
+}
+/* editor: the chosen battle, opens the picker popover */
+.cms-lah-targetbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+}
+.cms-lah-targetbtn[aria-invalid='true'] {
+  border-color: var(--cms-lah-danger);
+}
+.cms-lah-targetbtn-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* picker popover rows */
+.cms-lah-target-hint {
+  margin: 0 0 8px;
+}
+.cms-lah-target-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cms-lah-target-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cms-lah-target-item:hover {
+  background: var(--cms-lah-chip-bg);
+}
+.cms-lah-target-item[aria-pressed='true'] {
+  border-color: var(--cms-lah-accent);
+}
+.cms-lah-target-item:focus-visible {
+  outline: 2px solid var(--cms-lah-accent);
+  outline-offset: 2px;
+}
+/* as wide as two icons, so the names line up */
+.cms-lah-target-item > .cms-lah-target-icons {
+  min-width: 66px;
+}
 
 
 /* ---- catalog filters (FilterPanel, rendered by web/team-creator) ---- */

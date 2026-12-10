@@ -171,3 +171,30 @@ test("registry: the same target id on two pages fails the build, naming both", (
 test("registry: a page error propagates", () => {
   assert.throws(() => cmsGroupRegistry([guide([{ quest: 616001, label: "x", support: false }])], deps), /support was removed/);
 });
+
+test("icons: sprite stems pass through to the target, main first; absent or empty means none", () => {
+  const icons = ["icon_viscunam_h01", "icon_boss_h01"];
+  const [withIcons, plain, empty] = cmsTargets(
+    guide([
+      { id: "unexplored-a", label: "A", icons },
+      { id: "unexplored-b", label: "B" },
+      { id: "unexplored-c", label: "C", icons: [] },
+    ]),
+    deps,
+  );
+  assert.deepEqual(withIcons.icons, icons);
+  assert.notEqual(withIcons.icons, icons, "a copy, not the front matter's array");
+  assert.equal("icons" in plain, false);
+  assert.equal("icons" in empty, false);
+});
+
+test("icons: anything but a list of file stems fails the build", () => {
+  for (const icons of ["icon_a", {}, [1], ["a/b"], ["../x"], ["a.png"], [""], ["a b"], ["a", "b", "c", "d", "e"]]) {
+    assert.throws(() => cmsTargets(guide([{ id: "x", label: "X", icons }]), deps), /icons/, JSON.stringify(icons));
+  }
+});
+
+test("icons reach the registry", () => {
+  const { groups } = cmsGroupRegistry([guide([{ id: "x", label: "X", icons: ["item_coin"] }])], deps);
+  assert.deepEqual(groups.all.options.targets[0].icons, ["item_coin"]);
+});

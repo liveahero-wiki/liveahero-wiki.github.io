@@ -12,6 +12,7 @@
 //     label: Simulator - Lantern-type Kaibutsu (SSS)   # string (en) or a map of en / ja / zh-Hans / zh-Hant
 //   - id: rogue-2609                # no QuestMaster entry: id and label are both required
 //     label: "Unexplored: ... final boss"
+//     icons: [icon_viscunam_h01]    # optional: sprite file stems shown next to the name, main first
 //     retired: true                 # optional: hidden from the submit form, still valid and filterable
 //
 // Target ids are a public contract (they are stored in submissions and used in links): they never change.
@@ -23,6 +24,9 @@ export const TEAM_CREATOR = { groupId: "all", title: "Team Creator", url: "/team
 
 const LANGS = ["en", "ja", "zh-Hans", "zh-Hant"];
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+// Mirrors ICON_STEM_RE / MAX_TARGET_ICONS of web/cms-plugin/targets.ts.
+const ICON_STEM_RE = /^[A-Za-z0-9_]{1,80}$/;
+const MAX_ICONS = 4;
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const where = (page) => `${page.url ?? page.path ?? "(unknown page)"}`;
@@ -88,9 +92,28 @@ export function cmsTargets(page, deps) {
     }
 
     const target = { id, label: targetLabel(at, label, master), url: page.url };
+    const icons = targetIcons(at, entry.icons);
+    if (icons) target.icons = icons;
     if (retired) target.retired = true;
     return target;
   });
+}
+
+/**
+ * `icons`: sprite file stems shown next to the target's name, main first (hero icon + boss for Unexplored, the drop item
+ * for a farming quest). The plugin builds `cdn/Sprite/<stem>.png`, so a stem is a single path segment.
+ * @returns {string[] | undefined}
+ */
+function targetIcons(at, icons) {
+  if (icons === undefined || icons === null) return undefined;
+  if (!Array.isArray(icons)) throw new Error(`${at}.icons must be a list of sprite file stems, not ${JSON.stringify(icons)}`);
+  if (icons.length > MAX_ICONS) throw new Error(`${at}.icons has ${icons.length} entries; at most ${MAX_ICONS}`);
+  for (const stem of icons) {
+    if (typeof stem !== "string" || !ICON_STEM_RE.test(stem)) {
+      throw new Error(`${at}.icons: ${JSON.stringify(stem)} is not a sprite file stem (letters, digits and _, e.g. icon_viscunam_h01)`);
+    }
+  }
+  return icons.length ? [...icons] : undefined;
 }
 
 /** `label` (a string = en, or a map) plus the QuestMaster's Japanese name as the default ja label. */
