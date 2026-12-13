@@ -8,6 +8,7 @@ Visitors read, filter and submit team formations on one page, the **Team Creator
 | The page (host `<div>`, intro) | `team-creator.md`; header link in `_includes/header.html` (Tools) |
 | The page's app (list, filters, cards, disclaimer, team builder) | `web/team-creator/` -> `assets/cms/team-creator.js` (`vite.config.ts`, like every bundle under `web/`) |
 | Links to the page | `_includes/team-creator-link.html`, used by `hero-infobox.html`, `sidekick-infobox.html`, `_layouts/event.html` and `guide/challenge_simulator.md` |
+| Google sign-in callback | `cms-signin.html` -> `/cms-signin/` (wiki-cms docs/EMBED.md "Callback page"). Google severs the popup's `window.opener`, so the Worker redirects the popup here with the result in the URL fragment; the embed loader hands it to the waiting tab and closes the popup. Deliberately layout-less (no analytics that could record the fragment, not in the search index). Without it the popup ends on a 404. |
 | Targets of a page | `wiki_plugins/lib/cms-groups.js` (Liquid filter `cms_targets`) |
 | Registry of valid groups and targets | `cms-groups.11ty.js` -> `/api/cms-groups.json` |
 | Roster for the plugin's pickers, icons and `limited` filter | `tools/generate_skill_search_index.py` -> `api/team-roster.json` |

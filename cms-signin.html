@@ -1,0 +1,17 @@
+---
+layout: false
+permalink: /cms-signin/index.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Signing in</title>
+<p>Signing in… You can close this window.</p>
+{%- comment -%}
+  Callback of the wiki-cms Google sign-in (wiki-cms docs/EMBED.md "Callback page"). Google severs the popup's
+  window.opener, so the Worker redirects the popup here with the result in the URL fragment. Keep this page bare:
+  no layout, so no analytics or other script that could record that fragment. The loader hands the result to the
+  waiting tab and closes the popup.
+{%- endcomment -%}
+<script type="module" src="{{ site.cms_url }}/embed/v1.js"></script>
