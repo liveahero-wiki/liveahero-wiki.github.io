@@ -9,7 +9,7 @@
 // wires aria-expanded on the invoker natively. Clicks inside don't light-
 // dismiss, so several sublabels can be toggled in one open.
 
-import type { JSX } from 'preact'
+import type { CSSProperties } from 'preact'
 import type { Label } from '../types'
 import type { Lang } from '../../shared/lang.ts'
 import { t } from '../lib/uiTranslations'
@@ -44,11 +44,11 @@ export function SublabelChip({ opt, selected, lang, onToggle }: SublabelChipProp
         class={'chip chip-caret' + stateClass}
         popovertarget={popId}
         aria-label={`${opt.label}${t(lang, 'sub_filters_suffix')}`}
-        style={{ anchorName } as JSX.CSSProperties}
+        style={{ anchorName } as CSSProperties}
       >
         ▾{nSel > 0 && <span class="chip-count">{nSel}</span>}
       </button>
-      <div id={popId} popover="auto" class="sub-pop" focusgroup="toolbar" style={{ positionAnchor: anchorName } as JSX.CSSProperties}>
+      <div id={popId} popover="auto" class="sub-pop" focusgroup="toolbar" style={{ positionAnchor: anchorName } as CSSProperties}>
         {sublabels.map((s) => (
           <button
             key={s.key}

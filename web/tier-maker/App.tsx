@@ -1,7 +1,7 @@
 // The Tier Maker page: a title, the tier rows, and the pool of characters not yet ranked (with the variant / mob toggles).
 // The tier list is autosaved to localStorage and can be exported to a PNG that carries it (export.ts, pngMeta.ts).
 
-import { Component, Fragment, type ComponentChildren, type JSX } from 'preact'
+import { Component, Fragment, type ComponentChildren, type CSSProperties, type TargetedMouseEvent } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { loadRoster, SITE } from '../cms-plugin/roster.ts'
 import { onLangChange, pageLang, type Lang } from '../shared/lang.ts'
@@ -440,19 +440,19 @@ function TierSettings({ tier, first, last, canRemove, onChange, onMove, onRemove
     const next = from.isConnected && !(from as HTMLButtonElement).disabled ? from : el.querySelector<HTMLElement>('.lah-tm-pop-actions button:not(:disabled)')
     next?.focus()
   })
-  const move = (d: -1 | 1, e: JSX.TargetedMouseEvent<HTMLButtonElement>) => {
+  const move = (d: -1 | 1, e: TargetedMouseEvent<HTMLButtonElement>) => {
     reopen.current = e.currentTarget
     onMove(d)
   }
   return (
     <>
-      <button type="button" class="lah-tm-mini lah-tm-gear" popovertarget={popId} style={{ anchorName } as JSX.CSSProperties} aria-label="Tier settings" title="Tier settings">
+      <button type="button" class="lah-tm-mini lah-tm-gear" popovertarget={popId} style={{ anchorName } as CSSProperties} aria-label="Tier settings" title="Tier settings">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3" />
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
         </svg>
       </button>
-      <div id={popId} ref={pop} popover="auto" class="lah-tm-pop" style={{ positionAnchor: anchorName } as JSX.CSSProperties}>
+      <div id={popId} ref={pop} popover="auto" class="lah-tm-pop" style={{ positionAnchor: anchorName } as CSSProperties}>
         <label class="lah-tm-pop-field">
           Name
           <input type="text" value={tier.name} maxLength={MAX_TIER_NAME} onInput={(e) => onChange({ name: e.currentTarget.value })} />

@@ -1,20 +1,33 @@
 // Result table (one row per skill) built on TanStack Table, with sorting.
 
 import {
+  columnSizingFeature,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  tableFeatures,
+  useTable,
   type ColumnDef,
-  type SortingState,
 } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { useMemo, useRef, useState } from 'preact/hooks'
+import { useMemo, useRef } from 'preact/hooks'
 import type { Category, Entity, Row, Status } from '../types'
 import type { Lang } from '../../shared/lang.ts'
 import { t, slotLabel } from '../lib/uiTranslations'
 import { charaLink, portrait, statusIcon } from '../lib/urls'
 import { SkillDescription } from './SkillDescription'
+
+// Module scope: v9 invalidates every row model when the feature set's identity changes. Only the two comparators the
+// columns resolve through `sortFn: 'auto'` (strings, numbers) are registered, to keep the other built-ins out of the bundle.
+const features = tableFeatures({
+  rowSortingFeature,
+  columnSizingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, basic: sortFn_basic },
+})
+type ResultFeatures = typeof features
 
 interface ResultTableProps {
   rows: Row[]
@@ -26,8 +39,6 @@ interface ResultTableProps {
 }
 
 export function ResultTable({ rows, statuses, onOpenKit, showLabels, categories, lang }: ResultTableProps) {
-  const [sorting, setSorting] = useState<SortingState>([])
-
   const labelMap = useMemo(() => {
     const m = new Map<string, string>()
     for (const cat of categories)
@@ -35,7 +46,7 @@ export function ResultTable({ rows, statuses, onOpenKit, showLabels, categories,
     return m
   }, [categories])
 
-  const columns = useMemo<ColumnDef<Row>[]>(
+  const columns = useMemo<ColumnDef<ResultFeatures, Row>[]>(
     () => [
       {
         id: 'character',
@@ -107,7 +118,7 @@ export function ResultTable({ rows, statuses, onOpenKit, showLabels, categories,
               size: 220,
               cell: ({ row }: { row: { original: Row } }) =>
                 row.original.matchLabels.slice().sort().join(', '),
-            } satisfies ColumnDef<Row>,
+            } satisfies ColumnDef<ResultFeatures, Row>,
           ]
         : []),
       {
@@ -128,14 +139,7 @@ export function ResultTable({ rows, statuses, onOpenKit, showLabels, categories,
     [lang, statuses, onOpenKit, showLabels, labelMap],
   )
 
-  const table = useReactTable({
-    data: rows,
-    columns,
-    state: { sorting },
-    onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-  })
+  const table = useTable({ features, data: rows, columns })
 
   const { rows: tableRows } = table.getRowModel()
   const totalWidth = table.getCenterTotalSize()
@@ -183,7 +187,7 @@ export function ResultTable({ rows, statuses, onOpenKit, showLabels, categories,
                 ref={virtualizer.measureElement}
                 style={{ transform: `translateY(${vRow.start}px)` }}
               >
-                {row.getVisibleCells().map((cell) => (
+                {row.getAllCells().map((cell) => (
                   <td key={cell.id} style={{ width: cell.column.getSize() }}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

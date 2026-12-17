@@ -2,7 +2,7 @@
 // button rows, the status autocomplete, a view-cost range, and the skill-tree /
 // mob toggles.
 
-import type { JSX } from 'preact'
+import type { TargetedEvent } from 'preact'
 import type { Query, SkillIndex } from '../types'
 import type { Lang } from '../../shared/lang.ts'
 import type { QueryAction } from '../app'
@@ -74,7 +74,7 @@ export function FilterPanel({ index, query, dispatch, resultCount, showLabels, o
             class="char-input"
             placeholder={t(lang, 'char_placeholder')}
             value={query.characterName}
-            onInput={(e: JSX.TargetedEvent<HTMLInputElement>) =>
+            onInput={(e: TargetedEvent<HTMLInputElement>) =>
               dispatch({ type: 'setCharacterName', value: e.currentTarget.value })
             }
           />
@@ -140,7 +140,7 @@ export function FilterPanel({ index, query, dispatch, resultCount, showLabels, o
             class="vp-input"
             placeholder={t(lang, 'view_min')}
             value={query.viewMin}
-            onInput={(e: JSX.TargetedEvent<HTMLInputElement>) =>
+            onInput={(e: TargetedEvent<HTMLInputElement>) =>
               dispatch({ type: 'setView', field: 'viewMin', value: e.currentTarget.value })
             }
           />
@@ -150,7 +150,7 @@ export function FilterPanel({ index, query, dispatch, resultCount, showLabels, o
             class="vp-input"
             placeholder={t(lang, 'view_max')}
             value={query.viewMax}
-            onInput={(e: JSX.TargetedEvent<HTMLInputElement>) =>
+            onInput={(e: TargetedEvent<HTMLInputElement>) =>
               dispatch({ type: 'setView', field: 'viewMax', value: e.currentTarget.value })
             }
           />

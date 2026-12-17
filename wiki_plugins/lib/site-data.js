@@ -10,6 +10,7 @@ import path from "node:path";
 import * as yaml from "js-yaml";
 
 import { IntKeyMap, isIntKeyed } from "./int-key-map.js";
+import { DATA_YAML_SCHEMA } from "./ruby-time.js";
 
 function readDir(dir, target) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -25,7 +26,7 @@ function readDir(dir, target) {
     if (ext === ".json") {
       target[key] = JSON.parse(fs.readFileSync(full, "utf8"));
     } else if (ext === ".yml" || ext === ".yaml") {
-      const value = yaml.load(fs.readFileSync(full, "utf8"), { json: true });
+      const value = yaml.load(fs.readFileSync(full, "utf8"), { json: true, schema: DATA_YAML_SCHEMA });
       // mappings with integer keys keep Ruby's strict Integer-vs-String lookups
       target[key] = value && typeof value === "object" && !Array.isArray(value) && isIntKeyed(value) ? new IntKeyMap(value) : value;
     }

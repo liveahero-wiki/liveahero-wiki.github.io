@@ -74,17 +74,29 @@ export function parseTimestamp(str, defaultOffsetMinutes = 0) {
   return new RubyTime(utc, offset);
 }
 
-/** js-yaml type that replaces the built-in timestamp type. */
-const rubyTimestampType = new yaml.Type("tag:yaml.org,2002:timestamp", {
-  kind: "scalar",
-  resolve: (data) => data !== null && (DATE_RE.test(data) || TIMESTAMP_RE.test(data)),
-  construct: (data) => parseTimestamp(data),
-  instanceOf: Date,
+/** js-yaml tag that replaces the built-in timestamp tag. */
+const rubyTimestampTag = yaml.defineScalarTag("tag:yaml.org,2002:timestamp", {
+  implicit: true,
+  implicitFirstChars: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+  resolve: (source) =>
+    DATE_RE.test(source) || TIMESTAMP_RE.test(source) ? parseTimestamp(source) : yaml.NOT_RESOLVED,
+  identify: (d) => d instanceof Date,
   represent: (d) => d.toISOString(),
 });
 
-// Timestamps are *implicit* types (plain scalars), so the replacement must be registered as one.
-export const RUBY_YAML_SCHEMA = yaml.DEFAULT_SCHEMA.extend({ implicit: [rubyTimestampType] });
+// js-yaml 5 narrowed its default schema to YAML 1.2 core; the YAML 1.1 extras that 4's default carried are kept so that
+// data files and front matter parse as they always have.
+export const DATA_YAML_SCHEMA = yaml.CORE_SCHEMA.withTags(
+  yaml.mergeTag,
+  yaml.timestampTag,
+  yaml.binaryTag,
+  yaml.omapTag,
+  yaml.pairsTag,
+  yaml.setTag,
+);
+
+// Timestamps are *implicit* tags (plain scalars); withTags swaps the built-in one in place.
+export const RUBY_YAML_SCHEMA = DATA_YAML_SCHEMA.withTags(rubyTimestampTag);
 
 /** Front matter engine for Eleventy's gray-matter: `yaml` language with Ruby-style times. */
 export const frontMatterYamlEngine = {
