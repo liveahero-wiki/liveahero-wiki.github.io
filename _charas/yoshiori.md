@@ -11,7 +11,7 @@ heroes:
   extra_sprites: fg_yoshioriTrain2305_h01_skin2,fg_yoshioriTrain2305_h01_skin3,fg_yoshioriTrain2305_h02_skin2
 sidekicks:
 - stockId: 10721
-  extra_sprites: fg_yoshiori_s01_skin1
+  extra_sprites: fg_yoshiori_s01_skin1,fg_yoshiori_s01_skin2,fg_yoshiori_s01_skin3
 ---
 
 {% include voice-table.html resourceName="yoshiori" %}
