@@ -3,11 +3,11 @@ title: Viscunam
 characterId: 125
 type: anthro
 gender: male
+h2:
+  title: '"Celestial Wisdom" Viscunam'
 heroes:
 - stockId: 11251
-  passiveSkillIds:
-  - '8125101'
-  - '8125102'
+- stockId: 11252
 sidekicks:
 - stockId: 11251
   extra_sprites: fg_viscunam_s01_skin1
