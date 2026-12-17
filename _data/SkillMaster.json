@@ -173373,7 +173373,7 @@
     "resourceName": "b_skill_healAll",
     "subResourceName": "",
     "timing": 0,
-    "description": "味方単体と隣接する味方のHPを自身の最大HPの25%回復する。<style=\"改行\"></style>自身のゲージ+4（ゲージの最大値は8）。<style=\"パッシブ領域\">誰かの行動終了時、DEFアップ・無敵が付与されていないピンチ状態の味方がいる場合、ディマのゲージを1消費し、その味方に1回分のDEFアップSを付与。<style=\"改行\"></style>この効果は重複しない。</style>",
+    "description": "味方単体と隣接する味方のHPを自身の最大HPの25%回復する。<style=\"改行\"></style>自身のゲージ+4。（ゲージの最大値は8）<style=\"パッシブ領域\">誰かの行動終了時、DEFアップ・無敵が付与されていないピンチ状態の味方がいる場合、ディマのゲージを1消費し、その味方に1回分のDEFアップSを付与。<style=\"改行\"></style>この効果は重複しない。</style>",
     "shortenDescription": "",
     "cutin": [
       {
@@ -173488,7 +173488,7 @@
     "resourceName": "b_skill_healAll",
     "subResourceName": "",
     "timing": 0,
-    "description": "味方単体と隣接する味方のHPを自身の最大HPの25%回復する。<style=\"改行\"></style>自身のゲージ+4（ゲージの最大値は8）。<style=\"パッシブ領域\">誰かの行動終了時、DEFアップ・無敵が付与されていないピンチ状態の味方がいる場合、ディマのゲージを1消費し、その味方に1回分のDEFアップSを付与。<style=\"改行\"></style>この効果は重複しない。</style>",
+    "description": "味方単体と隣接する味方のHPを自身の最大HPの25%回復する。<style=\"改行\"></style>自身のゲージ+4。（ゲージの最大値は8）<style=\"パッシブ領域\">誰かの行動終了時、DEFアップ・無敵が付与されていないピンチ状態の味方がいる場合、ディマのゲージを1消費し、その味方に1回分のDEFアップSを付与。<style=\"改行\"></style>この効果は重複しない。</style>",
     "shortenDescription": "",
     "cutin": [
       {
@@ -676882,6 +676882,56 @@
           "isLoop": false,
           "target": 0
         }
+      },
+      {
+        "skillId": 8125204,
+        "serialNo": 7,
+        "skillEffectId": 5703,
+        "prob": 100,
+        "effectTarget": 4,
+        "sequenceGroupId": 0,
+        "probGroupId": 0,
+        "randomGroupId": 0,
+        "popupTimingId": 0,
+        "isSameTimingBasePopup": false,
+        "conditionEntityId": 0,
+        "conditionGroupId": 0,
+        "conditionPriority": 0,
+        "conditionDescription": "",
+        "subIconAddress": "",
+        "notDisplayHint": false,
+        "triggerJson": [],
+        "receiverTriggerJson": [],
+        "targetEntity": {
+          "json": null,
+          "isLoop": false,
+          "target": 4
+        }
+      },
+      {
+        "skillId": 8125204,
+        "serialNo": 8,
+        "skillEffectId": 5703,
+        "prob": 100,
+        "effectTarget": 15,
+        "sequenceGroupId": 0,
+        "probGroupId": 0,
+        "randomGroupId": 0,
+        "popupTimingId": 0,
+        "isSameTimingBasePopup": false,
+        "conditionEntityId": 0,
+        "conditionGroupId": 0,
+        "conditionPriority": 0,
+        "conditionDescription": "",
+        "subIconAddress": "",
+        "notDisplayHint": false,
+        "triggerJson": [],
+        "receiverTriggerJson": [],
+        "targetEntity": {
+          "json": null,
+          "isLoop": false,
+          "target": 15
+        }
       }
     ],
     "appendPassiveSkillIds": null
@@ -677071,6 +677121,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677117,6 +677177,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677163,6 +677233,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677209,6 +677289,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677255,6 +677345,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677301,6 +677401,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677347,6 +677457,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677393,6 +677513,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677439,6 +677569,16 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677485,6 +677625,52 @@
             "statusId": 0,
             "targetStates": null,
             "includeTemporary": false
+          },
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
+          }
+        ],
+        "receiverTriggerJson": [],
+        "targetEntity": {
+          "json": null,
+          "isLoop": false,
+          "target": 0
+        }
+      },
+      {
+        "skillId": 8125207,
+        "serialNo": 10,
+        "skillEffectId": 5701,
+        "prob": 100,
+        "effectTarget": 0,
+        "sequenceGroupId": 0,
+        "probGroupId": 0,
+        "randomGroupId": 0,
+        "popupTimingId": 0,
+        "isSameTimingBasePopup": false,
+        "conditionEntityId": 0,
+        "conditionGroupId": 0,
+        "conditionPriority": 0,
+        "conditionDescription": "",
+        "subIconAddress": "",
+        "notDisplayHint": false,
+        "triggerJson": [
+          {
+            "role": 0,
+            "class": "OwnSystemStatusNumberDontExecTrigger",
+            "value": 0,
+            "value2": 0,
+            "element": 0,
+            "statusId": 1125214,
+            "targetStates": null,
+            "includeTemporary": true
           }
         ],
         "receiverTriggerJson": [],
@@ -677848,6 +678034,87 @@
             "includeTemporary": true
           }
         ],
+        "receiverTriggerJson": [],
+        "targetEntity": {
+          "json": null,
+          "isLoop": false,
+          "target": 0
+        }
+      }
+    ],
+    "appendPassiveSkillIds": null
+  },
+  "8125211": {
+    "skillId": 8125211,
+    "skillName": "",
+    "skillIndex": 0,
+    "useView": 0,
+    "targetFlag": 0,
+    "resourceName": "",
+    "subResourceName": "",
+    "timing": 52,
+    "description": "",
+    "shortenDescription": "",
+    "cutin": [],
+    "isEquip": false,
+    "isHeroSkill": false,
+    "timingEntity": {
+      "timing": 52,
+      "trigger": null,
+      "dontExecTrigger": null
+    },
+    "skillStateCondition": null,
+    "targetEntity": {
+      "json": null,
+      "isLoop": false,
+      "target": 0
+    },
+    "descriptionInfo": null,
+    "iconInfo": [],
+    "effects": [
+      {
+        "skillId": 8125211,
+        "serialNo": 0,
+        "skillEffectId": 5702,
+        "prob": 100,
+        "effectTarget": 0,
+        "sequenceGroupId": 0,
+        "probGroupId": 0,
+        "randomGroupId": 0,
+        "popupTimingId": 0,
+        "isSameTimingBasePopup": false,
+        "conditionEntityId": 0,
+        "conditionGroupId": 0,
+        "conditionPriority": 0,
+        "conditionDescription": "",
+        "subIconAddress": "",
+        "notDisplayHint": false,
+        "triggerJson": [],
+        "receiverTriggerJson": [],
+        "targetEntity": {
+          "json": null,
+          "isLoop": false,
+          "target": 0
+        }
+      },
+      {
+        "skillId": 8125211,
+        "serialNo": 1,
+        "skillEffectId": 5704,
+        "prob": 100,
+        "effectTarget": 0,
+        "sequenceGroupId": 0,
+        "probGroupId": 0,
+        "randomGroupId": 0,
+        "popupTimingId": 0,
+        "isSameTimingBasePopup": false,
+        "conditionEntityId": 0,
+        "conditionGroupId": 0,
+        "conditionPriority": 0,
+        "conditionDescription": "",
+        "subIconAddress": "",
+        "notDisplayHint": false,
+        "triggerJson": [],
         "receiverTriggerJson": [],
         "targetEntity": {
           "json": null,
