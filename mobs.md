@@ -207,6 +207,18 @@ sprites="fg_villainLocalIdolEarth_s01,fg_villainLocalIdolFire_s01,fg_villainLoca
 sprites="fg_villainLocalIdolEarth_h01,fg_villainLocalIdolFire_h01,fg_villainLocalIdolLight_h01,fg_villainLocalIdolShadow_h01,fg_villainLocalIdolWater_h01"
 %}
 
+### Lycan
+
+{% include hero-infobox-unreleased.html name="Lycan" mob=true
+sprites="fg_lycanEarth_s01,fg_lycanFire_s01,fg_lycanLight_s01,fg_lycanShadow_s01,fg_lycanWater_s01"
+%}
+
+### Lycan (Transform)
+
+{% include hero-infobox-unreleased.html name="Transformed Lycan" mob=true
+sprites="fg_lycanEarth_h01,fg_lycanFire_h01,fg_lycanLight_h01,fg_lycanShadow_h01,fg_lycanWater_h01"
+%}
+
 ### Mafia
 
 {% include hero-infobox-unreleased.html name="Mafia" mob=true
