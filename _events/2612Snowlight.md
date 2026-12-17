@@ -2,7 +2,7 @@
 title: Snow Light Revival
 eventId: 188
 jp_title: 
-banner_image: 
+banner_image: banner_info_Snowlight2612.webp
 gacha: true
 event_start_time: 2026-11-26T20:00:00+09
 event_end_time: 2026-12-17T14:00:00+09
