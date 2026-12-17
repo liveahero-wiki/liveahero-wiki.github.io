@@ -4091,6 +4091,134 @@
     "prefabAddress": null,
     "limitValue": 0
   },
+  "312": {
+    "itemId": 312,
+    "itemName": "ホリデーカード",
+    "resourceName": "Snowlight2612_exchange01",
+    "rarity": 3,
+    "itemType": 512,
+    "description": "村のお守りが添えられたメッセージカード。交換所でアイテムと交換してもらえる。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "313": {
+    "itemId": 313,
+    "itemName": "スノーライトディスク",
+    "resourceName": "office_sound",
+    "rarity": 3,
+    "itemType": 65536,
+    "description": "スノーライト・リバイバルのBGMを収録したディスク。オフィスのBGMを変更できる。",
+    "effect": [
+      {
+        "class": "BGMRecordItemEffect",
+        "bgmAddress": "bgm_snowlight_adv",
+        "bgmTitleKey": "TITLE_BGM_SNOWLIGHT_ADV_RECORD"
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "314": {
+    "itemId": 314,
+    "itemName": "スノーライト戦闘ディスク",
+    "resourceName": "office_sound",
+    "rarity": 3,
+    "itemType": 65536,
+    "description": "スノーライト・リバイバルの戦闘BGMを収録したディスク。オフィスのBGMを変更できる。",
+    "effect": [
+      {
+        "class": "BGMRecordItemEffect",
+        "bgmAddress": "bgm_snowlight_battle",
+        "bgmTitleKey": "TITLE_BGM_SNOWLIGHT_BATTLE_RECORD"
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "315": {
+    "itemId": 315,
+    "itemName": "雪原ホログラム",
+    "resourceName": "icon_bg_battle_snowyforest",
+    "rarity": 3,
+    "itemType": 131072,
+    "description": "雪原をオフィスの背景に投影するホログラム。オフィスの背景を変更できる。",
+    "effect": [
+      {
+        "class": "OfficeWallpaperItemEffect",
+        "bgAddress": "bg_battle_snowyforest",
+        "bgTitleKey": "TITLE_BG_BATTLE_SNOWYFOREST_WALLPAPER"
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10001": {
+    "itemId": 10001,
+    "itemName": "コレクションカードローダー",
+    "resourceName": "cardstand",
+    "rarity": 1,
+    "itemType": 33554432,
+    "description": "カードを入れるローダー。お気に入りのコレクションカードをデスクに飾ることが出来る。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10002": {
+    "itemId": 10002,
+    "itemName": "ヴィスカナムのフォトフレーム",
+    "resourceName": "memory_archive",
+    "rarity": 0,
+    "itemType": 33554432,
+    "description": "ヴィスカナムからのクリスマスプレゼント。マイデスクに飾る事ができる思い出の写真データ。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10003": {
+    "itemId": 10003,
+    "itemName": "オルベラのフォトフレーム",
+    "resourceName": "memory_archive",
+    "rarity": 0,
+    "itemType": 33554432,
+    "description": "オルベラからのクリスマスプレゼント。マイデスクに飾る事ができる思い出の写真データ。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10004": {
+    "itemId": 10004,
+    "itemName": "ディマのフォトフレーム",
+    "resourceName": "memory_archive",
+    "rarity": 0,
+    "itemType": 33554432,
+    "description": "ディマからのクリスマスプレゼント。マイデスクに飾る事ができる思い出の写真データ。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10005": {
+    "itemId": 10005,
+    "itemName": "ヨシオリのフォトフレーム",
+    "resourceName": "memory_archive",
+    "rarity": 0,
+    "itemType": 33554432,
+    "description": "ヨシオリからのクリスマスプレゼント。マイデスクに飾る事ができる思い出の写真データ。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "10006": {
+    "itemId": 10006,
+    "itemName": "メリデのフォトフレーム",
+    "resourceName": "memory_archive",
+    "rarity": 0,
+    "itemType": 33554432,
+    "description": "メリデからのクリスマスプレゼント。マイデスクに飾る事ができる思い出の写真データ。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
   "110011": {
     "itemId": 110011,
     "itemName": "アカシの記憶片",
@@ -6879,6 +7007,28 @@
     "prefabAddress": null,
     "limitValue": 0
   },
+  "111252": {
+    "itemId": 111252,
+    "itemName": "星霜のヴィスカナムの記憶片",
+    "resourceName": "piece_viscunamSnowlight2612",
+    "rarity": 5,
+    "itemType": 1024,
+    "description": "星霜のヴィスカナムのファン数を増やすことが出来る不思議な結晶。",
+    "effect": [
+      {
+        "class": "HeroPieceItemEffect",
+        "addFan": 200,
+        "rarity": 0,
+        "stockId": 11252
+      },
+      {
+        "class": "GeneralCurrencyExchangeItemEffect",
+        "exchangeValue": 20
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
   "111261": {
     "itemId": 111261,
     "itemName": "センセチアの記憶片",
@@ -8716,6 +8866,50 @@
         "addFan": 50,
         "rarity": 0,
         "stockId": 13351
+      },
+      {
+        "class": "GeneralCurrencyExchangeItemEffect",
+        "exchangeValue": 5
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "113471": {
+    "itemId": 113471,
+    "itemName": "オルベラの記憶片",
+    "resourceName": "piece_olbela",
+    "rarity": 5,
+    "itemType": 1024,
+    "description": "オルベラのファン数を増やすことが出来る不思議な結晶。",
+    "effect": [
+      {
+        "class": "HeroPieceItemEffect",
+        "addFan": 200,
+        "rarity": 0,
+        "stockId": 13471
+      },
+      {
+        "class": "GeneralCurrencyExchangeItemEffect",
+        "exchangeValue": 20
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "113481": {
+    "itemId": 113481,
+    "itemName": "ディマの記憶片",
+    "resourceName": "piece_dimma",
+    "rarity": 4,
+    "itemType": 1024,
+    "description": "ディマのファン数を増やすことが出来る不思議な結晶。",
+    "effect": [
+      {
+        "class": "HeroPieceItemEffect",
+        "addFan": 50,
+        "rarity": 0,
+        "stockId": 13481
       },
       {
         "class": "GeneralCurrencyExchangeItemEffect",
@@ -12023,6 +12217,48 @@
         "class": "SidekickHeartItemEffect",
         "rarity": 0,
         "stockId": 13351
+      },
+      {
+        "class": "GeneralCurrencyExchangeItemEffect",
+        "exchangeValue": 5
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "213471": {
+    "itemId": 213471,
+    "itemName": "オルベラの心",
+    "resourceName": "heart_olbela",
+    "rarity": 3,
+    "itemType": 2048,
+    "description": "オルベラのランクを１段階上げることが出来る不思議なアイテム。",
+    "effect": [
+      {
+        "class": "SidekickHeartItemEffect",
+        "rarity": 0,
+        "stockId": 13471
+      },
+      {
+        "class": "GeneralCurrencyExchangeItemEffect",
+        "exchangeValue": 1
+      }
+    ],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "213481": {
+    "itemId": 213481,
+    "itemName": "ディマの心",
+    "resourceName": "heart_dimma",
+    "rarity": 4,
+    "itemType": 2048,
+    "description": "ディマのランクを１段階上げることが出来る不思議なアイテム。",
+    "effect": [
+      {
+        "class": "SidekickHeartItemEffect",
+        "rarity": 0,
+        "stockId": 13481
       },
       {
         "class": "GeneralCurrencyExchangeItemEffect",
@@ -15597,6 +15833,17 @@
     "prefabAddress": null,
     "limitValue": 0
   },
+  "21125201": {
+    "itemId": 21125201,
+    "itemName": "開花の波動",
+    "resourceName": "custom_blooming_effect",
+    "rarity": 3,
+    "itemType": 786432,
+    "description": "開花によって獲得した波動。バトル中、行動開始時に波動を身に纏う。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
   "21126101": {
     "itemId": 21126101,
     "itemName": "開花の波動",
@@ -16501,6 +16748,28 @@
   },
   "21335101": {
     "itemId": 21335101,
+    "itemName": "開花の波動",
+    "resourceName": "custom_blooming_effect",
+    "rarity": 3,
+    "itemType": 786432,
+    "description": "開花によって獲得した波動。バトル中、行動開始時に波動を身に纏う。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "21347101": {
+    "itemId": 21347101,
+    "itemName": "開花の波動",
+    "resourceName": "custom_blooming_effect",
+    "rarity": 3,
+    "itemType": 786432,
+    "description": "開花によって獲得した波動。バトル中、行動開始時に波動を身に纏う。",
+    "effect": [],
+    "prefabAddress": null,
+    "limitValue": 0
+  },
+  "21348101": {
+    "itemId": 21348101,
     "itemName": "開花の波動",
     "resourceName": "custom_blooming_effect",
     "rarity": 3,
