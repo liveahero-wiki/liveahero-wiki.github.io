@@ -6,9 +6,13 @@ zhHansApproved / zhHantApproved (Chinese community translations) and the optiona
 translation, e.g. `wiki-cms #1a2b3c4d (Name)`; with zhHansSource / zhHantSource for the Chinese columns; written
 only by contrib_intake.py, never touched by `upload`: they are neither updatable nor patched, and new rows leave
 them empty) and `jpSource` (the same label, set when a contributor transcribed the `jp` of a line the JP wiki
-scrape (voice_scraper.py) had no text for; `upload` leaves such a `jp` alone, the contributor's text wins). The
-sheet is the source of truth for community translations; the game's own text always wins on the pages (see
-tools/translatable.py).
+scrape (voice_scraper.py) had no text for). The sheet is the source of truth for community translations; the
+game's own text always wins on the pages (see tools/translatable.py).
+
+The `jp` of a manual part (no game text) belongs to the sheet once filled: `upload` only fills an empty one and
+reports where the JP wiki scrape differs (`--refresh-jp` overwrites those, except the rows with a `jpSource`), so
+a hand fix or a contributor's transcription survives. `upload` also adds a row for every manual line VoiceMaster
+knows on a wiki page, with an empty `jp` when the JP wiki has none, so contributors see what is left to transcribe.
 """
 import os
 import sys
@@ -17,6 +21,7 @@ import argparse
 import gspread
 
 sys.path.insert(0, os.path.dirname(__file__))
+import translatable
 import wiki_util
 from sheet_util import load_gsheet_credentials, update_sheet, getTranslatedCsv
 
@@ -46,14 +51,45 @@ def _try_load(path: str) -> dict:
         return {}
 
 
-def drop_contributor_jp(rows: list[dict], current: list[dict]) -> list[dict]:
-    """`rows` without the `jp` of every line whose sheet row has a `jpSource`: a contributor's transcription is
-    preferred over the text scraped from the JP wiki (update_sheet never writes an empty value)."""
-    owned = {str(r.get("voiceFilename", "")) for r in current if str(r.get("jpSource", "")).strip()}
-    return [{k: v for k, v in row.items() if k != "jp"} if row.get("voiceFilename") in owned else row for row in rows]
+def _is_manual(voice_filename: str) -> bool:
+    return any(voice_filename.endswith(f"_{p}") for p in translatable.MANUAL_PARTS)
 
 
-def generate_voice_rows(index_path: str) -> list[dict]:
+def keep_sheet_jp(rows: list[dict], current: list[dict], refresh: bool = False) -> tuple[list[dict], list[tuple]]:
+    """(`rows` without the `jp` the sheet keeps, [(voiceFilename, sheet jp, scraped jp)] of the kept ones that
+    differ from the scrape). A manual line's non-empty sheet `jp` is kept: it may be a hand fix or a contributor's
+    transcription. `refresh` lets the scrape win again, except over a `jpSource` (update_sheet never writes an
+    empty value, so a dropped `jp` stays as it is). Game lines (serif, greeting) always take the game's text."""
+    sheet = {str(r.get("voiceFilename", "")): r for r in current}
+    kept_rows, diffs = [], []
+    for row in rows:
+        key = row.get("voiceFilename", "")
+        cur = sheet.get(key, {})
+        sheet_jp = str(cur.get("jp", ""))
+        scraped = row.get("jp", "")
+        has_source = bool(str(cur.get("jpSource", "")).strip())
+        keep = _is_manual(key) and sheet_jp and (has_source or not refresh)
+        if keep and scraped and scraped != sheet_jp:
+            if not has_source:
+                diffs.append((key, sheet_jp, scraped))
+            row = {k: v for k, v in row.items() if k != "jp"}
+        kept_rows.append(row)
+    return kept_rows, diffs
+
+
+def voice_master_rows(known: dict, page_names, seen: set[str]) -> list[dict]:
+    """A `{ voiceFilename }` row for every manual line VoiceMaster knows (translatable.voice_master_keys) of a
+    resource some page shows, when no row has it yet: the JP wiki has no text for it, a contributor can transcribe it."""
+    rows = []
+    for name in page_names:
+        for key in sorted(known.get(name, ())):
+            if key not in seen:
+                seen.add(key)
+                rows.append({"voiceFilename": key})
+    return rows
+
+
+def generate_voice_rows(index_path: str, page_dirs=("_charas",)) -> list[dict]:
     voice_index = wiki_util.loadJson(index_path)
 
     jp_serif = _try_load("_data/processed/jp_serif.json")
@@ -101,7 +137,10 @@ def generate_voice_rows(index_path: str) -> list[dict]:
                     row["voiceFilename"] = voice_filename
                     rows.append(row)
 
-    return rows
+    known = translatable.voice_master_keys(_try_load("_data/VoiceMaster.json"))
+    extra = voice_master_rows(known, translatable.page_resource_names(*page_dirs), seen)
+    print(f"  {len(extra)} VoiceMaster lines the JP wiki scrape has not listed")
+    return rows + extra
 
 
 def _connect(sheet_id: str):
@@ -122,7 +161,11 @@ def cmd_upload(args):
         return
 
     sheet = sh.worksheet(VOICE_SHEET_NAME)
-    rows = drop_contributor_jp(rows, sheet.get_all_records())
+    rows, diffs = keep_sheet_jp(rows, sheet.get_all_records(), refresh=args.refresh_jp)
+    for key, sheet_jp, scraped in diffs:
+        print(f"  [JP DIFF] {key}: sheet '{sheet_jp}' | JP wiki '{scraped}'")
+    if diffs:
+        print(f"  {len(diffs)} sheet jp kept over the JP wiki text (--refresh-jp to overwrite)")
     updated, new = update_sheet(
         gc, sheet, VOICE_SHEET_NAME, rows,
         pks=["voiceFilename"],
@@ -236,7 +279,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Print actions without executing")
 
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("upload", help="Upload voice lines to Google Sheet")
+    up_parser = subparsers.add_parser("upload", help="Upload voice lines to Google Sheet")
+    up_parser.add_argument("--refresh-jp", action="store_true",
+                           help="Overwrite a manual line's sheet jp with the JP wiki text (not when it has a jpSource)")
     dl_parser = subparsers.add_parser("download", help="Download voice lines from Google Sheet")
     dl_parser.add_argument("--local", action="store_true", help=f"Use cached CSV at {VOICE_CSV_CACHE} instead of fetching")
     subparsers.add_parser("patch_temp", help="Patch enApproved from zzz/TempVoice.json into Google Sheet")

@@ -293,6 +293,17 @@ BR_PATTERN = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
 RUBY_DROP_PATTERN = re.compile(r"<(rp|rt)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
 # Strip every tag except the normalized <br> line breaks.
 TAG_PATTERN = re.compile(r"<(?!br>)[^>]*>")
+# wikiwiki prints an inline plugin it does not know (`&ntb{...};`, `&name(args){...};`) as literal text.
+# Innermost only ([^{}]), so nested plugins unwrap one level per pass.
+INLINE_PLUGIN_PATTERN = re.compile(r"&[A-Za-z]\w*(?:\([^(){}]*\))?\{([^{}]*)\};")
+
+
+def strip_inline_plugins(s: str) -> str:
+    while True:
+        stripped = INLINE_PLUGIN_PATTERN.sub(r"\1", s)
+        if stripped == s:
+            return s
+        s = stripped
 
 
 def cell_text(td) -> str:
@@ -306,7 +317,7 @@ def cell_text(td) -> str:
     s = BR_PATTERN.sub("<br>", s)      # normalize <br class="spacer"> -> <br>
     s = TAG_PATTERN.sub("", s)         # strip remaining tags (ruby, spans, ...)
     s = s.replace(DEFAULT_SPOILER_TEXT, "")
-    s = unescape(s).strip()
+    s = strip_inline_plugins(unescape(s)).strip()
     return re.sub(r"^(?:<br>)+|(?:<br>)+$", "", s)  # trim leading/trailing breaks
 
 

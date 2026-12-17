@@ -54,7 +54,7 @@ LANGS = {
 }
 JP_COL = "jp"
 # Who transcribed `jp` (same label as `source`); set only when a contributor's JP was written. voice_gsheet.py upload
-# never replaces a `jp` that has one with the text scraped from the JP wiki.
+# never replaces a `jp` that has one with the text scraped from the JP wiki, not even with --refresh-jp.
 JP_SOURCE_COL = "jpSource"
 MAX_CONFLICTS = 100  # keep the stored JSON small
 MAX_CURRENT_CHARS = 500

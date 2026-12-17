@@ -184,19 +184,46 @@ class TestSheetDownloads(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("voice_a_win", errors[0])
 
-    def test_upload_keeps_a_contributors_jp(self):
+    def test_upload_keeps_the_sheets_jp(self):
         rows = [
             {"voiceFilename": "voice_a_win", "jp": "scraped win", "enApproved": "x"},
             {"voiceFilename": "voice_a_lose", "jp": "scraped lose"},
+            {"voiceFilename": "voice_a_rankMax", "jp": "&ntb{fixed};"},
+            {"voiceFilename": "voice_a_assist", "jp": "same"},
+            {"voiceFilename": "voice_a_daily", "jp": "game daily"},  # serif: the game's text wins
         ]
         current = [
             {"voiceFilename": "voice_a_win", "jp": "contributor win", "jpSource": "wiki-cms #1 (A)"},
             {"voiceFilename": "voice_a_lose", "jp": "", "jpSource": ""},
+            {"voiceFilename": "voice_a_rankMax", "jp": "fixed", "jpSource": ""},
+            {"voiceFilename": "voice_a_assist", "jp": "same"},
+            {"voiceFilename": "voice_a_daily", "jp": "old daily"},
         ]
-        self.assertEqual(
-            voice_gsheet.drop_contributor_jp(rows, current),
-            [{"voiceFilename": "voice_a_win", "enApproved": "x"}, {"voiceFilename": "voice_a_lose", "jp": "scraped lose"}],
-        )
+        kept, diffs = voice_gsheet.keep_sheet_jp(rows, current)
+        self.assertEqual(kept, [
+            {"voiceFilename": "voice_a_win", "enApproved": "x"},
+            {"voiceFilename": "voice_a_lose", "jp": "scraped lose"},
+            {"voiceFilename": "voice_a_rankMax"},
+            {"voiceFilename": "voice_a_assist", "jp": "same"},
+            {"voiceFilename": "voice_a_daily", "jp": "game daily"},
+        ])
+        self.assertEqual(diffs, [("voice_a_rankMax", "fixed", "&ntb{fixed};")])
+
+        kept, diffs = voice_gsheet.keep_sheet_jp(rows, current, refresh=True)
+        self.assertEqual(kept[0], {"voiceFilename": "voice_a_win", "enApproved": "x"})  # jpSource still wins
+        self.assertEqual(kept[2], {"voiceFilename": "voice_a_rankMax", "jp": "&ntb{fixed};"})
+        self.assertEqual(diffs, [])
+
+    def test_upload_adds_voice_master_lines(self):
+        known = {"a": {"voice_a_win", "voice_a_rankMax"}, "off_page": {"voice_off_page_win"}}
+        seen = {"voice_a_win"}
+        self.assertEqual(voice_gsheet.voice_master_rows(known, ["a", "b"], seen), [{"voiceFilename": "voice_a_rankMax"}])
+        self.assertIn("voice_a_rankMax", seen)
+
+    def test_scraper_strips_inline_plugins(self):
+        import voice_scraper
+        self.assertEqual(voice_scraper.strip_inline_plugins("&ntb{っしゃあ！<br>ッス！};"), "っしゃあ！<br>ッス！")
+        self.assertEqual(voice_scraper.strip_inline_plugins("a&color(red){b&ntb{c};};d & e{f}"), "abcd & e{f}")
 
     def test_bio_rows(self):
         rows = [
