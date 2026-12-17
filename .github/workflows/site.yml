@@ -140,16 +140,33 @@ jobs:
 
     - name: Publish to Netlify (preview)
       working-directory: deploy
-      run: npm run netlify -- deploy --dir=../_site --alias pr-${{ github.event.pull_request.number }} --no-build 
+      run: npm run netlify -- deploy --dir=../_site --alias pr-${{ github.event.pull_request.number }} --no-build
       env:
         NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
 
   # JOB 3: Restrict GitHub Pages deployment ONLY to master branch pushes/schedules
-  deploy-pages:
+  package-pages:
     # Strictly runs only for push events on master or scheduled cron jobs
     if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: './_site'
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: './_site'
+
+  # Separate job from the upload: deploy-pages lists the run's artifacts right away, and an artifact
+  # finalized in the same job is not yet visible to that listing ("No artifacts named github-pages").
+  deploy-pages:
+    needs: package-pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -158,20 +175,6 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - name: Download Build Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: './_site'
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: './_site'
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
