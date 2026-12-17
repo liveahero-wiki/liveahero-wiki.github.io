@@ -15,6 +15,8 @@ sidekicks:
 
 {% include voice-table.html resourceName="viscunam" %}
 
+{% include voice-table.html resourceName="viscunamSnowlight2612" %}
+
 ## Notes
 - His skill name is in French language:
   - Main Mécanique = Hand of Machine
