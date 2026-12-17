@@ -86,9 +86,13 @@ VOICE_KIND_MAP = {
 _FULLWIDTH_TABLE = str.maketrans("０１２３４５６７８９（）", "0123456789()")
 
 
+# Wiki-only annotation appended to a label, e.g. 最大リレーション到達(※反転); VoiceMaster has no such suffix.
+_LABEL_NOTE_PATTERN = re.compile(r"\(※[^)]*\)$")
+
+
 def _norm_label(label: str) -> str:
     """Normalize fullwidth digits/parentheses to ASCII so VoiceMaster labels match wiki labels."""
-    return label.translate(_FULLWIDTH_TABLE)
+    return _LABEL_NOTE_PATTERN.sub("", label.translate(_FULLWIDTH_TABLE)).strip()
 
 
 # Wiki pages occasionally use a label text that differs from VoiceMaster's buttonLabel.
@@ -367,11 +371,27 @@ def parse_voice(content: str, hero_map: dict, sidekick_map: dict, characterId: s
         unmatched = []
         # .//table absorbs nested spoiler tables (e.g. 第2部2章13話クリア後).
         for table in contents[0].xpath(".//table"):
+            # The player page puts one label cell (rowspan=5) over five [variant, text] rows; the
+            # continuation rows have no label cell of their own.
+            span_label, span_left = None, 0
             for tr in table.xpath(".//tr"):
                 tds = tr.findall("td")
-                if len(tds) < 2:
+                variant_no = None
+                if span_left > 0:
+                    span_left -= 1
+                    if len(tds) < 2:
+                        continue
+                    label, variant_no, text_td = span_label, _label_text(tds[0]), tds[1]
+                elif len(tds) < 2:
                     continue  # heading row (th) or malformed -> skip silently
-                label = _norm_label(_label_text(tds[0]))
+                else:
+                    label = _norm_label(_label_text(tds[0]))
+                    rowspan = int(tds[0].get("rowspan") or 1)
+                    if rowspan > 1 and len(tds) >= 3:
+                        span_label, span_left = label, rowspan - 1
+                        variant_no, text_td = _label_text(tds[1]), tds[2]
+                    else:
+                        text_td = tds[1]
                 label = _LABEL_ALIASES.get((characterId, label), label)
                 part_name = mapping.get(label)
                 if part_name is None:
@@ -382,7 +402,10 @@ def parse_voice(content: str, hero_map: dict, sidekick_map: dict, characterId: s
                     else:
                         unmatched.append(label)
                         continue
-                parts.append({"partName": part_name, "jp": cell_text(tds[1])})
+                part = {"partName": part_name, "jp": cell_text(text_td)}
+                if variant_no is not None:
+                    part["variant"] = int(variant_no)
+                parts.append(part)
 
         sections.append(
             {
@@ -413,6 +436,10 @@ def merge_sections(entry: dict, sections: list, voice_meta: dict):
         type_key = child["type"]
         fm = voice_meta.get(child["stockId"], {}).get(type_key, {})
         for p in parts:
+            if "variant" in p:
+                # Numbered voice sets (player1..5) share one VoiceMaster entry that has no filename.
+                p["voiceFilename"] = f"voice_{child['resourceName']}{p['variant']}_{p['partName']}"
+                continue
             p["voiceFilename"] = fm.get(
                 p["partName"],
                 f"voice_{child['resourceName']}_{p['partName']}",
