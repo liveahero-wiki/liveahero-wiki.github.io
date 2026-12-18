@@ -54,14 +54,6 @@
             </tr>
             {% endif %}
             <tr>
-                <th>Illustration</th>
-                <td>{% include chara-illustrator.html illustrator=firstCardInfo.illustrator override=overrideIllustrator %}</td>
-            </tr>
-            <tr>
-                <th>Voice</th>
-                <td>{% include chara-voice-actor.html cv=firstCardInfo.characterVoice %}</td>
-            </tr>
-            <tr>
                 <th>Affliation office</th>
                 <td>{% include chara-affiliation.html affiliation=firstCardInfo.affiliationOffice override=overrideAffiliation %}</td>
             </tr>
@@ -69,7 +61,26 @@
                 <th>Occupation</th>
                 <td>{% if overridejob %}<span class="masked">{% endif %}{{ page.occupation | default: firstCardInfo.job }}{% if overridejob %}</span>{% endif %}</td>
             </tr>
-
+            <tr>
+                <th>Illustration</th>
+                <td>{% include chara-illustrator.html illustrator=firstCardInfo.illustrator override=overrideIllustrator %}</td>
+            </tr>
+            <tr>
+                <th>Voice</th>
+                <td>{% include chara-voice-actor.html cv=firstCardInfo.characterVoice %}</td>
+            </tr>
+            {% assign releaseKey = firstCardInfo.resourceName | downcase %}
+            {% if include.isHero %}
+            {% assign releaseDate = site.data.wiki.ReleaseDate[releaseKey].hero.date %}
+            {% else %}
+            {% assign releaseDate = site.data.wiki.ReleaseDate[releaseKey].sidekick.date %}
+            {% endif %}
+            {% if releaseDate %}
+            <tr>
+                <th>Release date</th>
+                <td>{{ releaseDate }}</td>
+            </tr>
+            {% endif %}
 {% if page.profile %}
             <tr>
                 <th>Birthplace</th>
