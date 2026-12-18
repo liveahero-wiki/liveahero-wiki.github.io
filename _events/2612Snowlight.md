@@ -1,6 +1,7 @@
 ---
 title: Snow Light Revival
 eventId: 188
+has_story: true
 jp_title: 
 banner_image: banner_info_Snowlight2612.webp
 gacha: true

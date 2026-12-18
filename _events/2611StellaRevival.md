@@ -1,7 +1,6 @@
 ---
 title: Stella Link Carnival (Re-run)
 eventId: 143
-has_story: true
 jp_title: ステラリンク・カーニバル 開催！
 banner_image: banner_info_StellaRevival2611.webp
 gacha: true
