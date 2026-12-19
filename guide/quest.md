@@ -2,6 +2,14 @@
 title: Quest
 banner: true
 team_formations:
+- quest: 201008
+  label: EXP Quest (SS rank)
+  icons:
+    - item_exp
+- quest: 203008
+  label: Training Band Quest (SS rank)
+  icons:
+    - item_trainingband
 - quest: 206002
   label: Parallel Quartz (S rank)
   icons:

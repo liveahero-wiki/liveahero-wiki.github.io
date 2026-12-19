@@ -3,6 +3,78 @@ title: Exploring the Unknown
 banner: true
 additional_scripts: ["/assets/filter.js"]
 team_formations:
+- id: unexplored-marfik-labyrinth-guardian
+  label:
+    en: "Labyrinth Guardian (Marfik Unexplored)"
+    "zh-Hant": 迷宮的守衛 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 迷宫守门人 (马尔菲克 - 未踏探访)
+    ja: "迷宮の番人 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuAdultFireSpaceBig_h01
+- id: unexplored-marfik-shark
+  label:
+    en: "Fangs in the Water (Marfik Unexplored)"
+    "zh-Hant": 水底潛伏的獠牙 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 潜伏于水底的成对獠牙 (马尔菲克 - 未踏探访)
+    ja: "水底に潜む対の牙 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuSharkWaterBig_h01
+- id: unexplored-marfik-xmas
+  label:
+    en: "Christmas Strikes Back (Marfik Unexplored)"
+    "zh-Hant": 聖誕樹之亂 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 圣诞树之乱 (马尔菲克 - 未踏探访)
+    ja: "クリスマスツリーの乱 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuXmas2012_h01
+- id: unexplored-marfik-digital
+  label:
+    en: "Computer Kaibutsu (Marfik Unexplored)"
+    "zh-Hant": 電腦怪物 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 电脑怪物 (马尔菲克 - 未踏探访)
+    ja: "電脳の怪物 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuMeteorDigitalBigWater_h01
+- id: unexplored-marfik-viscum
+  label:
+    en: "Creeping Malice (Marfik Unexplored)"
+    "zh-Hant": 蔓延的敵意 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 蔓延的敌意 (马尔菲克 - 未踏探访)
+    ja: "伸びつたう敵意 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuViscum_h01
+- id: unexplored-marfik-bird
+  label:
+    en: "Ruler of the Sky (Marfik Unexplored)"
+    "zh-Hant": 天空支配者 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 广阔天空的支配者 (马尔菲克 - 未踏探访)
+    ja: "大空の支配者 (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuBirdBigFire_h01
+- id: unexplored-marfik-lizard
+  label:
+    en: "Crawling from the Sea of Chaos (Marfik Unexplored)"
+    "zh-Hant": 來自混沌之海的不祥之物 (馬爾菲克 - 未踏探訪)
+    "zh-Hans": 自混沌之海匍匐而出之物 (马尔菲克 - 未踏探访)
+    ja: "混沌の海から這い出すモノ (マルフィク - 未踏探訪)"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuLizardWater_h01
+- id: unexplored-marfik-ghost
+  label:
+    en: "Life-reaping Scythe"
+    "zh-Hant": 收割生命的鐮刀
+    "zh-Hans": 收割生命的镰刀
+    ja: "生命を刈り獲る鎌"
+  icons:
+    - icon_marfik_h01
+    - icon_kaibutsuGhostAdultLight_h01
 - id: unexplored-viscunam-octopus
   label:
     en: "Octopus Type Kaibutsu (Viscunam Unexplored)"

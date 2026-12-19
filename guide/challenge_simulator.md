@@ -2,10 +2,130 @@
 title: Challenge Simulator
 banner: true
 team_formations:
+- quest: 601001
+  label:
+    en: "Beware the exploding zone! (B)"
+    "zh-Hant": "小心爆裂地帶！"
+    "zh-Hans": "小心爆裂地带！"
+    ja: "爆裂地帯にご用心"
+  icons:
+    - icon_flamier_h01
+- quest: 602001
+  label:
+    en: "Challenge from the Fisherman (B)"
+    "zh-Hant": "來自漁夫的挑戰書"
+    "zh-Hans": "来自渔夫的挑战书"
+    ja: "漁師からの挑戦状"
+  icons:
+    - icon_isaribi_h01
+- quest: 603001
+  label:
+    en: "Decisive Battle in The Forest Area (B)"
+    "zh-Hant": "森林地帶的決戰"
+    "zh-Hans": "森林地带的决战"
+    ja: "森林地帯の決戦"
+  icons:
+    - icon_mokdai_h01
+- quest: 604001
+  label:
+    en: "Assault of the Kaibutsu (A)"
+    "zh-Hant": "恠物襲來"
+    "zh-Hans": "恠物袭来"
+    ja: "カイブツ・襲来"
+  icons:
+    - icon_kaibutsuAdultFire_h01
+- quest: 605001
+  label:
+    en: "Global Union Special Exercise (A)"
+    "zh-Hant": "地球圈連合特別演習！"
+    "zh-Hans": "地球圈联合特别演习！"
+    ja: "地球圏連合特別演習！"
+  icons:
+    - icon_furlong_h01
+- quest: 606001
+  label:
+    en: "Clash! Space Pirate (A)"
+    "zh-Hant": "激戰！宇宙海盜"
+    "zh-Hans": "激战！宇宙海盗"
+    ja: "激突！宇宙海賊"
+  icons:
+    - icon_suhail_h01
+- quest: 607001
+  label:
+    en: "Simulator - Anomalous Kaibutsu (S)"
+    "zh-Hant": "模擬・異形恠物"
+    "zh-Hans": "模拟・异形恠物"
+    ja: "シミュレート・異形カイブツ"
+  icons:
+    - icon_kaibutsuShizuku_h01
+- quest: 608001
+  label:
+    en: "Simulator - Tree-type Kaibutsu (S)"
+    "zh-Hant": "模擬・樹型恠物"
+    "zh-Hans": "模拟・树型恠物"
+    ja: "シミュレート・ツリー型カイブツ"
+  icons:
+    - icon_kaibutsuXmas2012_h01
+- quest: 609001
+  label:
+    en: "Simulator - Phantom-thief Villain (S)"
+    "zh-Hant": "模擬・怪盜反派"
+    "zh-Hans": "模拟・怪盗反派"
+    ja: "シミュレート・怪盗ヴィラン"
+  icons:
+    - icon_vulpecula_h01
+- quest: 610001
+  label:
+    en: "Simulator - Shark-type Kaibutsu (S)"
+    "zh-Hant": "模擬・鯊魚型恠物"
+    "zh-Hans": "模拟・鲨鱼型恠物"
+    ja: "シミュレート・サメ型カイブツ"
+  icons:
+    - icon_kaibutsuSharkWater_h01
+- quest: 611001
+  label:
+    en: "Simulator - Labyrinth Beast (S)"
+    "zh-Hant": "模擬・迷宮的魔獸"
+    "zh-Hans": "模拟・迷宫的魔兽"
+    ja: "シミュレート・迷宮の魔獣"
+  icons:
+    - icon_kaibutsuAdultFireSpace_h01
+- quest: 612001
+  label:
+    en: "Simulator - Particular Hero Kaibutsu (S)"
+    "zh-Hant": "模擬・特定英雄型恠物"
+    "zh-Hans": "模拟・特定英雄型恠物"
+    ja: "シミュレート・特定ヒーロー型カイブツ"
+  icons:
+    - icon_procyBlack_h01
+- quest: 613001
+  label:
+    en: "Simulator - Plesiosaur Kaibutsu (SS)"
+    "zh-Hant": "模擬・長頸龍型恠物"
+    "zh-Hans": "模拟・长颈龙型恠物"
+    ja: "シミュレート・首長竜型カイブツ"
+  icons:
+    - icon_cetus_h01
+- quest: 614001
+  label:
+    en: "Simulator - Ghost Kaibutsu (SS)"
+    "zh-Hant": "模擬・幽靈型恠物"
+    "zh-Hans": "模拟・幽灵型恠物"
+    ja: "シミュレート・幽霊型カイブツ"
+  icons:
+    - icon_kaibutsuGhostAdultEarth_h01
+- quest: 615001
+  label:
+    en: "Simulator - Meteorite Kaibutsu (SS)"
+    "zh-Hant": "模擬・隕石型恠物"
+    "zh-Hans": "模拟・陨石型恠物"
+    ja: "シミュレート・隕石型カイブツ"
+  icons:
+    - icon_kaibutsuMeteorFire_h01
 - quest: 616001
   label:
     en: Simulator - Lantern-type Kaibutsu (SSS)
-    "zh-Hant": 模拟・灯笼型恠物
+    "zh-Hant": 模擬・燈籠型恠物
     "zh-Hans": 模拟・灯笼型恠物
     ja: シミュレート・灯篭型カイブツ
   icons:
@@ -13,7 +133,7 @@ team_formations:
 - quest: 617001
   label:
     en: Simulator - Slime-type Kaibutsu (SSS)
-    "zh-Hant": 模拟・史莱姆型恠物
+    "zh-Hant": 模擬・史萊姆型恠物
     "zh-Hans": 模拟・史莱姆型恠物
     ja: シミュレート・スライム型カイブツ
   icons:
@@ -21,7 +141,7 @@ team_formations:
 - quest: 618001
   label:
     en: Simulator - Labor's Site (SSS)
-    "zh-Hant": 模拟・激戰！劳动事务所
+    "zh-Hant": 模擬・激戰！勞動事務所
     "zh-Hans": 模拟・激战！劳动事务所
     ja: シミュレート・激闘！レイバーズサイト
   icons:
