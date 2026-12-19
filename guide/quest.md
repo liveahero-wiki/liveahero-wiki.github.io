@@ -4,6 +4,8 @@ banner: true
 team_formations:
 - quest: 206002
   label: Parallel Quartz (S rank)
+  icons:
+    - icon_pwexp
 ---
 
 * this will be unordered
