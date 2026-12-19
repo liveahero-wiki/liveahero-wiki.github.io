@@ -1,12 +1,12 @@
 // Filter controls of the Team Creator page (web/team-creator renders them). Two parts:
-//   basic    - target dropdown (any of) and one search box to include / exclude heroes and active sidekicks
+//   basic    - built-for-battle picker (one battle or any) and one search box to include / exclude heroes and active sidekicks
 //   advanced - skill-tree and blooming toggles, max limited-time heroes
 // Stateless: the state lives in the host (web/team-creator/Catalog.tsx); every change goes through onChange.
 
 import { useState } from 'preact/hooks'
 import type { PluginContext } from './plugin-api.ts'
 import { useRoster } from './common.tsx'
-import { TargetDropdown, UnitFilter } from './FilterControls.tsx'
+import { TargetFilter, UnitFilter } from './FilterControls.tsx'
 import {
   MAX_IDS, MAX_SLOTS, addId, removeId, setMaxLimited, type FilterState, type IdListKey,
 } from './filters.ts'
@@ -81,7 +81,7 @@ export function FilterPanel({ part, state, onChange, ctx }: Props) {
 
   return (
     <div class="cms-lah cms-lah-filter cms-lah-filter-basic">
-      {targets.length > 0 && <TargetDropdown state={state} targets={targets} lang={lang} t={t} onChange={onChange} />}
+      {(targets.length > 0 || state.target !== null) && <TargetFilter state={state} targets={targets} lang={lang} t={t} onChange={onChange} />}
       {roster === null ? (
         <div class="cms-lah-filter-pickers">
           {picker('hero', 'heroIn', t('filterHeroIn'), t('heroPlaceholder'))}

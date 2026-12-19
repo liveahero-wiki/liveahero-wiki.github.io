@@ -39,7 +39,7 @@ The filter state lives in the hash (`/team_creator/#hero=12641&t.teamType=auto`)
 
 | Key | Meaning |
 |---|---|
-| `target=<id>[,<id>…]` | built for any of these targets (a team without a target never matches) |
+| `target=<id>` | built for this one battle (a team without a target never matches). Links with several ids (`target=a,b`) keep the first well-formed one and drop the rest |
 | `hero=<stockId>[,…]` | the team uses **all** of these heroes (the borrowed support counts) |
 | `xhero=<stockId>[,…]` | the team uses **none** of these heroes |
 | `sk=<stockId>[,…]` / `xsk=…` | the same for **active** sidekicks (passives are not filtered) |
@@ -68,7 +68,7 @@ A page opened with `?team=` shows the team read-only above the list (`SharedTeam
 
 ## Targets (`team_formations:` front matter)
 
-A target is a fight that a team can be built for ("Purpose-built for" in the form, a chip on the card, a filter). Anything else goes in the team's name. A page lists its targets in `team_formations:` (event, guide and other non-chara pages):
+A target is a fight that a team can be built for ("Built for battle" in the form, a chip on the card, a filter). Anything else goes in the team's name. A page lists its targets in `team_formations:` (event, guide and other non-chara pages):
 
 ```yaml
 team_formations:
@@ -124,7 +124,7 @@ Explanations can contain up to 3 external `[text](https://…)` links. wiki-cms 
 
 ## Plugin
 
-`web/cms-plugin/` is a Preact module implementing wiki-cms' `SubmissionPlugin` (`plugin-api.ts` is a verbatim copy of `wiki-cms/src/shared/plugin-api.ts`; its `Lang` import resolves to `i18n.ts`). Besides the summary / detail / editor it holds the filters that `web/team-creator/` uses directly (not through the plugin bundle): `filters.ts` (state, hash keys, matcher, pure), `FilterPanel.tsx` + `FilterControls.tsx` (the `basic` part: a target button opening a multi-select popover, and one search box for heroes and sidekicks whose suggestions each have a [+] (must use) / [-] (must not use) button; the `advanced` part: skill tree, blooming, max limited-time heroes) and the sort `limited`. `targets.ts` parses `options.targets` (with `icons`) for the editor ("Purpose-built for" button opening the `TargetPicker.tsx` popover: a General purpose row, then one row per target with its icons), the chip and the filter (the same popover with toggle rows and an "All targets" row, still any-of); `validate.ts` mirrors the Worker's validator (support mode `required` / `optional` / `none`, `target_unknown`). UI strings are in `i18n/` (`en`, `zh-Hans`, `zh-Hant`, `ja`; a test keeps them in sync).
+`web/cms-plugin/` is a Preact module implementing wiki-cms' `SubmissionPlugin` (`plugin-api.ts` is a verbatim copy of `wiki-cms/src/shared/plugin-api.ts`; its `Lang` import resolves to `i18n.ts`). Besides the summary / detail / editor it holds the filters that `web/team-creator/` uses directly (not through the plugin bundle): `filters.ts` (state, hash keys, matcher, pure), `FilterPanel.tsx` + `FilterControls.tsx` (the `basic` part: a "Built for battle" button opening a single-select popover (with a × clear button), and one search box for heroes and sidekicks whose suggestions each have a [+] (must use) / [-] (must not use) button; the `advanced` part: skill tree, blooming, max limited-time heroes) and the sort `limited`. `targets.ts` parses `options.targets` (with `icons`) for the editor ("Built for battle" button opening the `TargetPicker.tsx` popover: a General purpose row, then one row per target with its icons), the chip and the filter (the same popover with an "Any battle" row); `validate.ts` mirrors the Worker's validator (support mode `required` / `optional` / `none`, `target_unknown`). UI strings are in `i18n/` (`en`, `zh-Hans`, `zh-Hant`, `ja`; a test keeps them in sync).
 
 ## Building and running locally
 

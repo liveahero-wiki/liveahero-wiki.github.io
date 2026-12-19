@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  HASH_KEYS, activeCount, addId, defaultFilterState, limitedCount, parseParams, removeId, setMaxLimited, testPayload, toParams, toggleTarget, type FilterState,
+  HASH_KEYS, activeCount, addId, defaultFilterState, limitedCount, parseParams, removeId, setMaxLimited, testPayload, toParams, type FilterState,
 } from './filters.ts'
 import { buildRoster } from './roster.ts'
 
@@ -20,10 +20,10 @@ describe('hash params', () => {
     assert.deepEqual(parseParams(new URLSearchParams('')), defaultFilterState())
   })
   it('round-trips every key', () => {
-    const s = state({ targets: ['quest-616001', 'rogue-2609'], heroIn: [12641, 10011], heroOut: [20021], skIn: [12641], skOut: [10021, 10031], tree: false, bloom: false, maxLimited: 2 })
+    const s = state({ target: 'quest-616001', heroIn: [12641, 10011], heroOut: [20021], skIn: [12641], skOut: [10021, 10031], tree: false, bloom: false, maxLimited: 2 })
     const params = toParams(s)
     assert.deepEqual(Object.keys(params).sort(), [...HASH_KEYS].sort())
-    assert.deepEqual(params, { target: 'quest-616001,rogue-2609', hero: '12641,10011', xhero: '20021', sk: '12641', xsk: '10021,10031', tree: '0', bloom: '0', lim: '2' })
+    assert.deepEqual(params, { target: 'quest-616001', hero: '12641,10011', xhero: '20021', sk: '12641', xsk: '10021,10031', tree: '0', bloom: '0', lim: '2' })
     assert.deepEqual(parseParams(new URLSearchParams(params)), s)
   })
   it('lim=0 is kept, lim=5 is the default and is not written', () => {
@@ -34,7 +34,7 @@ describe('hash params', () => {
   it('deep links from the chara pages', () => {
     assert.deepEqual(parseParams(new URLSearchParams('hero=12641')).heroIn, [12641])
     assert.deepEqual(parseParams(new URLSearchParams('sk=12641')).skIn, [12641])
-    assert.deepEqual(parseParams(new URLSearchParams('target=quest-616001')).targets, ['quest-616001'])
+    assert.deepEqual(parseParams(new URLSearchParams('target=quest-616001')).target, 'quest-616001')
   })
   it('is lenient: bad values fall back, duplicates collapse, lists are capped', () => {
     const s = parseParams(new URLSearchParams('hero=abc,12,12,-3,0,1.5,&xhero=12,7&lim=9&tree=1&bloom=x&target=Bad Id,ok-1,ok-1'))
@@ -43,7 +43,7 @@ describe('hash params', () => {
     assert.equal(s.maxLimited, 5)
     assert.equal(s.tree, true)
     assert.equal(s.bloom, true)
-    assert.deepEqual(s.targets, ['ok-1'])
+    assert.equal(s.target, 'ok-1') // the malformed first entry is skipped
     const many = Array.from({ length: 40 }, (_, i) => i + 1).join(',')
     assert.equal(parseParams(new URLSearchParams({ hero: many })).heroIn.length, 12)
     assert.equal(parseParams(new URLSearchParams('lim=abc')).maxLimited, 5)
@@ -52,10 +52,12 @@ describe('hash params', () => {
 })
 
 describe('state transitions', () => {
-  it('toggleTarget adds and removes', () => {
-    const a = toggleTarget(state(), 'a')
-    assert.deepEqual(toggleTarget(a, 'b').targets, ['a', 'b'])
-    assert.deepEqual(toggleTarget(a, 'a').targets, [])
+  it('a hash with several targets keeps the first well-formed one', () => {
+    assert.equal(parseParams(new URLSearchParams('target=quest-206002,rogue-2609')).target, 'quest-206002')
+    assert.equal(parseParams(new URLSearchParams('target=,Bad Id,quest-1,quest-2')).target, 'quest-1')
+    assert.equal(parseParams(new URLSearchParams('target=Bad Id')).target, null)
+    assert.equal(parseParams(new URLSearchParams('')).target, null)
+    assert.deepEqual(toParams(parseParams(new URLSearchParams('target=quest-206002,rogue-2609'))), { target: 'quest-206002' })
   })
   it('addId moves an id out of the opposite list and ignores duplicates', () => {
     let s = addId(state({ heroOut: [5, 6] }), 'heroIn', 5)
@@ -72,7 +74,7 @@ describe('state transitions', () => {
   })
   it('activeCount counts the advanced-part filters only', () => {
     assert.equal(activeCount(defaultFilterState()), 0)
-    assert.equal(activeCount(state({ targets: ['a'], heroIn: [1] })), 0)
+    assert.equal(activeCount(state({ target: 'a', heroIn: [1] })), 0)
     assert.equal(activeCount(state({ tree: false, bloom: false, maxLimited: 3 })), 3)
   })
 })
@@ -85,14 +87,13 @@ describe('testPayload', () => {
     assert.equal(t(null), true)
     assert.equal(t({}), true)
   })
-  it('target: any of; a team without a target never matches a target filter', () => {
+  it('target: exactly this battle; a team without a target never matches a target filter', () => {
     const p = team([slot(1)], { target: 'quest-616001' })
-    assert.equal(t(p, { targets: ['quest-616001'] }), true)
-    assert.equal(t(p, { targets: ['rogue-2609', 'quest-616001'] }), true)
-    assert.equal(t(p, { targets: ['rogue-2609'] }), false)
-    assert.equal(t(team([slot(1)]), { targets: ['quest-616001'] }), false)
-    assert.equal(t(team([slot(1)], { target: null }), { targets: ['quest-616001'] }), false)
-    assert.equal(t(team([slot(1)]), { targets: [] }), true)
+    assert.equal(t(p, { target: 'quest-616001' }), true)
+    assert.equal(t(p, { target: 'rogue-2609' }), false)
+    assert.equal(t(team([slot(1)]), { target: 'quest-616001' }), false)
+    assert.equal(t(team([slot(1)], { target: null }), { target: 'quest-616001' }), false)
+    assert.equal(t(team([slot(1)]), { target: null }), true)
   })
   it('hero include (every listed) and exclude (none), the support slot included', () => {
     const p = team([slot(1), slot(2), slot(3)], { supportIndex: 2 })
@@ -135,8 +136,8 @@ describe('testPayload', () => {
   })
   it('all filters combine (AND)', () => {
     const p = team([slot(1), slot(4)], { target: 'quest-616001' })
-    assert.equal(t(p, { targets: ['quest-616001'], heroIn: [1], maxLimited: 1 }), true)
-    assert.equal(t(p, { targets: ['quest-616001'], heroIn: [1], maxLimited: 0 }), false)
+    assert.equal(t(p, { target: 'quest-616001', heroIn: [1], maxLimited: 1 }), true)
+    assert.equal(t(p, { target: 'quest-616001', heroIn: [1], maxLimited: 0 }), false)
   })
 })
 

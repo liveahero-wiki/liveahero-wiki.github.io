@@ -1,17 +1,17 @@
 // Controls of the catalog filter's "basic" part:
-//   TargetDropdown - a button that opens a popover with one toggle row (icons + name) per target (any of)
+//   TargetFilter  - a button that opens a popover with one row (icons + name) per battle, and a clear button
 //   UnitFilter     - one search box for heroes and sidekicks; every suggestion row has [+] (must use) and [-] (must not use)
 // Both are stateless: the state lives in the host (see web/team-creator/Catalog.tsx); every change goes through onChange.
 // The suggestion list is a small hand-written WAI-ARIA combobox, like Combo in pickers.tsx.
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { CardIcon, TargetIcons, cardLabel, type CardKind } from './common.tsx'
-import { MAX_IDS, addId, removeId, toggleTarget, type FilterState, type IdListKey } from './filters.ts'
+import { MAX_IDS, addId, removeId, type FilterState, type IdListKey } from './filters.ts'
 import type { Lang } from './i18n.ts'
 import type { T } from './i18n/t.ts'
 import { localizedName, searchText, type Roster } from './roster.ts'
-import { TargetMultiPickerPopover } from './TargetPicker.tsx'
-import { targetLabel } from './targets.ts'
+import { TargetPickerPopover } from './TargetPicker.tsx'
+import { findTarget, targetLabel } from './targets.ts'
 import type { RosterHero, RosterSidekick, Target } from './types.ts'
 
 const MAX_ITEMS = 50
@@ -24,43 +24,55 @@ interface BaseProps {
   onChange(next: FilterState): void
 }
 
-// ---- target dropdown --------------------------------------------------------------------------------
+// ---- battle filter -----------------------------------------------------------------------------------
 
-export function TargetDropdown({ state, targets, lang, t, onChange }: BaseProps & { targets: Target[] }) {
+/**
+ * "Built for battle": one battle or any. The button also shows a hash `target=` that the registry does not list (by its raw
+ * id), so the user can always see and clear it.
+ */
+export function TargetFilter({ state, targets, lang, t, onChange }: BaseProps & { targets: Target[] }) {
   const [uid] = useState(() => `cms-lah-tg-${++seq}`)
   const [open, setOpen] = useState(false)
 
-  const label = (tg: Target) => (tg.retired ? t('targetRetiredOption', { name: targetLabel(tg, lang) }) : targetLabel(tg, lang))
-  const picked = targets.filter((tg) => state.targets.includes(tg.id))
-  const summary = picked.length === 0 ? t('filterTargetsAll') : picked.length === 1 ? label(picked[0]) : t('filterTargetsN', { count: picked.length })
+  const picked = state.target === null ? undefined : findTarget(targets, state.target)
+  const summary = state.target === null ? t('filterTargetAny') : picked ? (picked.retired ? t('targetRetiredOption', { name: targetLabel(picked, lang) }) : targetLabel(picked, lang)) : state.target
 
   return (
     <div class="cms-lah-combo cms-lah-filter-targets">
       <span class="cms-lah-label" id={`${uid}-label`}>
-        {t('filterTargets')}
+        {t('filterTarget')}
       </span>
-      <button
-        type="button"
-        class="cms-lah-input cms-lah-dropbtn"
-        aria-haspopup="dialog"
-        aria-labelledby={`${uid}-label ${uid}-value`}
-        onClick={() => setOpen(true)}
-      >
-        {picked.length === 1 && <TargetIcons target={picked[0]} size="sm" />}
-        <span id={`${uid}-value`} class="cms-lah-dropbtn-text">
-          {summary}
-        </span>
-      </button>
+      <div class="cms-lah-combo-row">
+        <button
+          type="button"
+          class="cms-lah-input cms-lah-dropbtn"
+          aria-haspopup="dialog"
+          aria-labelledby={`${uid}-label ${uid}-value`}
+          onClick={() => setOpen(true)}
+        >
+          {picked && <TargetIcons target={picked} size="sm" />}
+          <span id={`${uid}-value`} class="cms-lah-dropbtn-text">
+            {summary}
+          </span>
+        </button>
+        {state.target !== null && (
+          <button type="button" class="cms-lah-btn cms-lah-btn-icon" aria-label={t('filterTargetClear')} title={t('filterTargetClear')} onClick={() => onChange({ ...state, target: null })}>
+            <span aria-hidden="true">×</span>
+          </button>
+        )}
+      </div>
       {open && (
-        <TargetMultiPickerPopover
+        <TargetPickerPopover
           targets={targets}
-          selectedIds={state.targets}
-          allLabel={t('filterTargetsAll')}
-          title={t('filterTargets')}
+          selectedId={state.target}
+          noneLabel={t('filterTargetAny')}
+          title={t('filterTarget')}
           lang={lang}
           t={t}
-          onToggle={(id) => onChange(toggleTarget(state, id))}
-          onClear={() => onChange({ ...state, targets: [] })}
+          onSelect={(id) => {
+            setOpen(false)
+            onChange({ ...state, target: id })
+          }}
           onClose={() => setOpen(false)}
         />
       )}

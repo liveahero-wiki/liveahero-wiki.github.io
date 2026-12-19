@@ -1,6 +1,6 @@
-// Battle target pickers: a popover with one row per target (its icons, then its name). The editor's picker picks one
-// (a "General purpose" row first); the list filter's picker toggles any number ("All targets" first and clears them).
-// Both only report the choice; the parent closes (unmounts) a single picker, the multi picker stays open until closed.
+// Battle picker: a popover with one row per battle (its icons, then its name), a leading row that clears the choice.
+// The editor ("General purpose") and the list filter ("Any battle") both use it. It only reports the choice; the parent
+// closes (unmounts) it.
 
 import type { Lang } from './i18n.ts'
 import { TargetIcons } from './common.tsx'
@@ -22,7 +22,7 @@ function Head({ title, t }: { title: string; t: T }) {
   )
 }
 
-/** The leading row ("General purpose" / "All targets"): no icons, a dashed placeholder to keep the names aligned. */
+/** The leading row ("General purpose" / "Any battle"): no icons, a dashed placeholder to keep the names aligned. */
 function NoneRow({ label, pressed, onClick }: { label: string; pressed: boolean; onClick(): void }) {
   return (
     <li>
@@ -64,33 +64,6 @@ export function TargetPickerPopover({ targets, selectedId, noneLabel, title, hin
         {targets.map((tg) => (
           <li key={tg.id}>
             <button type="button" class="cms-lah-target-item" aria-pressed={tg.id === selectedId} onClick={() => onSelect(tg.id)}>
-              <TargetIcons target={tg} size="md" reserve />
-              <span class="cms-lah-target-name">{rowLabel(tg, lang, t)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </Popover>
-  )
-}
-
-interface MultiProps extends CommonProps {
-  selectedIds: readonly string[]
-  /** Label of the first row, which is pressed while nothing is selected and clears the selection. */
-  allLabel: string
-  onToggle(id: string): void
-  onClear(): void
-}
-
-export function TargetMultiPickerPopover({ targets, selectedIds, allLabel, title, lang, t, onToggle, onClear, onClose }: MultiProps) {
-  return (
-    <Popover label={title} onClose={onClose}>
-      <Head title={title} t={t} />
-      <ul class="cms-lah-target-list">
-        <NoneRow label={allLabel} pressed={selectedIds.length === 0} onClick={onClear} />
-        {targets.map((tg) => (
-          <li key={tg.id}>
-            <button type="button" class="cms-lah-target-item" aria-pressed={selectedIds.includes(tg.id)} onClick={() => onToggle(tg.id)}>
               <TargetIcons target={tg} size="md" reserve />
               <span class="cms-lah-target-name">{rowLabel(tg, lang, t)}</span>
             </button>

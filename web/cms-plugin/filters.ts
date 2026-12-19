@@ -2,7 +2,8 @@
 // pure matcher. No JSX / CSS, so `node --test` runs it with type stripping.
 //
 // Rules (docs/CMS.md):
-// - `targets`: any of; empty = all. A team without a target never matches a non-empty target filter.
+// - `target`: the team is built for this one battle; null = any. A team without a target never matches. A hash with
+//   several ids (`#target=a,b`) keeps the first well-formed one: shared links carry one target, so the rest is dropped.
 // - `heroIn` / `skIn`: the team must use every listed hero / active sidekick (AND); `heroOut` / `skOut`:
 //   it must use none of them. `sk*` look at active sidekicks only (the passives are not filtered).
 // - Every slot counts, the borrowed support slot included (a viewer may own the unit that the submitter
@@ -15,11 +16,10 @@ import type { Roster } from './roster.ts'
 export const MAX_SLOTS = 5
 /** Most ids kept per list when reading a hash (the hash is user input). */
 export const MAX_IDS = 12
-const MAX_TARGETS = 12
 
 export interface FilterState {
-  /** Target ids, any of; [] = all. */
-  targets: string[]
+  /** The battle the team is built for; null = any. */
+  target: string | null
   heroIn: number[]
   heroOut: number[]
   skIn: number[]
@@ -33,7 +33,7 @@ export interface FilterState {
 }
 
 export const defaultFilterState = (): FilterState => ({
-  targets: [],
+  target: null,
   heroIn: [],
   heroOut: [],
   skIn: [],
@@ -59,16 +59,16 @@ function readIds(params: URLSearchParams, key: string): number[] {
   return uniq(ids).slice(0, MAX_IDS)
 }
 
-function readTargets(params: URLSearchParams): string[] {
+function readTarget(params: URLSearchParams): string | null {
   const raw = params.get('target')
-  if (!raw) return []
-  return uniq(raw.split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9][a-z0-9-]{0,63}$/.test(s))).slice(0, MAX_TARGETS)
+  if (!raw) return null
+  return raw.split(',').map((s) => s.trim()).find((s) => /^[a-z0-9][a-z0-9-]{0,63}$/.test(s)) ?? null
 }
 
 /** Lenient: anything unparseable falls back to the default. A hero in both `hero` and `xhero` stays included. */
 export function parseParams(params: URLSearchParams): FilterState {
   const s = defaultFilterState()
-  s.targets = readTargets(params)
+  s.target = readTarget(params)
   s.heroIn = readIds(params, 'hero')
   s.heroOut = readIds(params, 'xhero').filter((id) => !s.heroIn.includes(id))
   s.skIn = readIds(params, 'sk')
@@ -83,7 +83,7 @@ export function parseParams(params: URLSearchParams): FilterState {
 /** Non-default values only. */
 export function toParams(state: FilterState): Record<string, string> {
   const out: Record<string, string> = {}
-  if (state.targets.length) out.target = state.targets.join(',')
+  if (state.target !== null) out.target = state.target
   if (state.heroIn.length) out.hero = state.heroIn.join(',')
   if (state.heroOut.length) out.xhero = state.heroOut.join(',')
   if (state.skIn.length) out.sk = state.skIn.join(',')
@@ -95,10 +95,6 @@ export function toParams(state: FilterState): Record<string, string> {
 }
 
 // ---- state transitions (used by the panel) ----------------------------------------------------------
-
-export function toggleTarget(state: FilterState, id: string): FilterState {
-  return { ...state, targets: state.targets.includes(id) ? state.targets.filter((t) => t !== id) : [...state.targets, id] }
-}
 
 const OPPOSITE: Record<IdListKey, IdListKey> = { heroIn: 'heroOut', heroOut: 'heroIn', skIn: 'skOut', skOut: 'skIn' }
 
@@ -133,10 +129,7 @@ export function limitedCount(payload: unknown, roster: Limited): number {
 }
 
 export function testPayload(payload: unknown, state: FilterState, roster: Limited): boolean {
-  if (state.targets.length) {
-    const target = toViewTarget(payload)
-    if (target === null || !state.targets.includes(target)) return false
-  }
+  if (state.target !== null && toViewTarget(payload) !== state.target) return false
   const { slots } = toViewSlots(payload)
   if (!state.tree && slots.some((s) => s.skillTree)) return false
   if (!state.bloom && slots.some((s) => s.bloom)) return false
