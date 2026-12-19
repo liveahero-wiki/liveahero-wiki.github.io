@@ -21,5 +21,7 @@ sidekicks:
 
 {% include voice-table.html resourceName="roiker" %}
 
+{% include voice-table.html resourceName="roikerMontage2607" %}
+
 ## Notes
 - His Full name is Roiker Chandra Shen (ロイカー・チャンドラ・シェン)
