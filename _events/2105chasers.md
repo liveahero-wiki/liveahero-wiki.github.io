@@ -12,6 +12,7 @@ farm_start_time: 2021-05-28T20:00:00+09
 farm_end_time: 2021-06-18T14:00:00+09
 sales_start_time: 2021-05-28T20:00:00+09
 sales_end_time: 2021-06-18T14:00:00+09
+translated: true
 ---
 
 ## Event Preview
