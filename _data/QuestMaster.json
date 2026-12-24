@@ -352749,6 +352749,112 @@
     "scoreAttackBattleCount": 0,
     "rewardUpRate": null
   },
+  "1320004": {
+    "questId": 1320004,
+    "questName": "ク難乗り越え、その名を星ニ",
+    "subName": "第４話",
+    "questKind": 5,
+    "questLabel": 0,
+    "chapterId": 1320,
+    "bannerResourceName": "ui_window_quest_01",
+    "iconFilename": "ui_icon_eventicon",
+    "questEffectWindowAddress": "",
+    "startAt": "2026-12-24 18:00:00",
+    "endAt": "2027-01-14 14:00:00",
+    "questEffectLimitCount": 0,
+    "dayOfWeek": 0,
+    "sortWeight": 4,
+    "enemyLevel": 12,
+    "canNotRetire": false,
+    "canNotContinue": false,
+    "canNotGetFriendPoint": false,
+    "canNotAuto": false,
+    "canRestart": false,
+    "canSavePreviousTeam": true,
+    "canReturnScenes": [],
+    "questReturnOption": 0,
+    "hasVoice": false,
+    "maxCycleCount": 5,
+    "rewards": [
+      {
+        "rewardType": 3,
+        "objectId": 2,
+        "objectValue": 1,
+        "bonus": 100,
+        "fixAddValue": 0,
+        "isAddDrop": false,
+        "isAddReward": false,
+        "finalValue": 1,
+        "baseRewardBonusRate": 0,
+        "isHidden": false
+      },
+      {
+        "rewardType": 3,
+        "objectId": 288,
+        "objectValue": 3,
+        "bonus": 100,
+        "fixAddValue": 0,
+        "isAddDrop": false,
+        "isAddReward": false,
+        "finalValue": 3,
+        "baseRewardBonusRate": 0,
+        "isHidden": false
+      }
+    ],
+    "overwriteRewards": [],
+    "drops": [
+      {
+        "objectType": 3,
+        "objectId": 30,
+        "objectValue": 160,
+        "rewardType": 3,
+        "bonus": 100,
+        "fixAddValue": 0,
+        "isAddDrop": false,
+        "isHidden": false,
+        "prob": 100
+      }
+    ],
+    "conditions": [
+      {
+        "class": "Stamina",
+        "stamina": 7,
+        "isBannerDisplay": true
+      },
+      {
+        "class": "QuestClear",
+        "questId": 1320003,
+        "checkNotCleared": false,
+        "isBannerDisplay": false
+      }
+    ],
+    "enemies": [
+      {
+        "battleInfoIcon": "icon_kaibutsuSlimeLarvaLight_h01",
+        "battleInfoElement": 4,
+        "battleInfoSpd": 75
+      },
+      {
+        "battleInfoIcon": "icon_kaibutsuSlimeLarvaShadow_h01",
+        "battleInfoElement": 5,
+        "battleInfoSpd": 70
+      }
+    ],
+    "hasAdv": true,
+    "hasBattle": true,
+    "hasStockBattle": false,
+    "hasScoreAttack": false,
+    "boostItems": [],
+    "questEffects": null,
+    "executeLimit": null,
+    "overwriteStamina": null,
+    "scoreThresholds": null,
+    "scoreAttackBonuses": null,
+    "scoreAttackStandards": null,
+    "scoreAttackHintTextKey": "",
+    "scoreAttackBattleCount": 0,
+    "rewardUpRate": null
+  },
   "1321001": {
     "questId": 1321001,
     "questName": "村おこしヒーローショー！？",
@@ -354940,15 +355046,15 @@
     "questKind": 8,
     "questLabel": 0,
     "chapterId": 1330,
-    "bannerResourceName": "ui_window_quest_04",
+    "bannerResourceName": "ui_window_quest_05",
     "iconFilename": "icon_kaibutsuViscum_h01",
     "questEffectWindowAddress": "",
-    "startAt": null,
+    "startAt": "2026-12-24 18:00:00",
     "endAt": "2027-01-14 14:00:00",
     "questEffectLimitCount": 0,
     "dayOfWeek": 0,
     "sortWeight": 0,
-    "enemyLevel": 45,
+    "enemyLevel": 55,
     "canNotRetire": false,
     "canNotContinue": true,
     "canNotGetFriendPoint": true,
