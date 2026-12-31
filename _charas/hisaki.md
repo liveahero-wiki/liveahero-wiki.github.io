@@ -11,7 +11,7 @@ heroes:
   extra_sprites: fg_hisakiLostAncients2208_h02_skin2
 sidekicks:
 - stockId: 10531
-  extra_sprites: fg_hisaki_s01_skin1,fg_hisaki_s01_skin2,fg_hisaki_s01_skin3,fg_hisaki_s01_skin4,fg_hisaki_s01_skin5
+  extra_sprites: fg_hisaki_s01_skin1,fg_hisaki_s01_skin2,fg_hisaki_s01_skin3,fg_hisaki_s01_skin4,fg_hisaki_s01_skin5,fg_hisaki_s01_skin6
 ---
 
 {% include voice-table.html resourceName="hisaki" %}

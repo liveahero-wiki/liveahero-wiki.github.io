@@ -13,7 +13,7 @@ heroes:
   extra_sprites: fg_sadayoshiSurvival2309_h01_skin2,fg_sadayoshiSurvival2309_h01_skin3,fg_sadayoshiSurvival2309_h02_skin2
 sidekicks:
 - stockId: 10811
-  extra_sprites: fg_sadayoshi_s01_skin1,fg_sadayoshi_s01_skin2,fg_sadayoshi_s01_skin3
+  extra_sprites: fg_sadayoshi_s01_skin1,fg_sadayoshi_s01_skin2,fg_sadayoshi_s01_skin3,fg_sadayoshi_s01_skin4
 ---
 
 {% include voice-table.html resourceName="sadayoshi" %}

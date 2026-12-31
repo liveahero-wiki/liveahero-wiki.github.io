@@ -12,7 +12,7 @@ heroes:
   extra_sprites: fg_alpheccaThermae2307_h02_skin2
 sidekicks:
 - stockId: 10621
-  extra_sprites: fg_alphecca_s01_skin1,fg_alphecca_s01_skin2
+  extra_sprites: fg_alphecca_s01_skin1,fg_alphecca_s01_skin2,fg_alphecca_s01_skin3
 ---
 
 {% include voice-table.html resourceName="alphecca" %}
